@@ -8,8 +8,9 @@ import SectionLabel from '../components/SectionLabel.astro';
 // 注意：
 // - 製品は提供前。「導入実績」「〇社が導入」「補助金の対象」とは書かない。提供開始日も書かない
 // - 補助金は「登録を準備中」まで
-// - 料金は決め直し中のため、枠だけ置いて「準備中」にしている
-// - 画像は仮（mock/claude/review/shots_rfinal）。差し替えは mock/tools/site_images.sh で同じファイル名に上書きする
+// - 料金は wb-dashbord/docs/02_料金案_v2.md（2026-12-06 決定）。税込を主にし、税抜を添える（特商法のページが税込表示のため）。「〜円から」は使わない
+// - つなぎ込みは当社が設定する（お客様の画面からはつながない）。サーバーと AI はお客様の契約
+// - 画像は mock/claude/review/shots_sales。差し替えは mock/tools/site_images_sales.sh
 
 const IMG = '/images/mieroot';
 
@@ -29,11 +30,13 @@ const navLinks = [
 const productInfo = [
   { label: '製品名', value: 'MIEROOT（ミエルート）' },
   { label: '開発元', value: 'WAKU BUILD株式会社' },
-  { label: 'プラン名', value: '準備中（料金とあわせて掲載します）' },
+  { label: 'プラン名', value: '導入プラン（1年目・伴走6か月つき）。2年目からは保守' },
   { label: 'どんな製品か', value: '会社の数字・案件・メールを1か所に集め、役割ごとに毎朝見せるダッシュボード（経営の見える化の道具）' },
   { label: '使う会社', value: '中小企業。建築系（内装・建築）、製造業、店舗ビジネス（小売・飲食・美容など）' },
   { label: '使う人', value: '社長、部長・マネージャー・店長、担当者（営業・現場・製造・販売・事務）' },
-  { label: '置き場所', value: 'お客様ごとの専用環境（クラウド。AWS・Google Cloud が中心）。社内のサーバーに置くこともご相談できます' },
+  { label: '置き場所', value: 'お客様ごとの専用環境。お客様が契約するクラウド（AWS・Google Cloud が中心）に置きます。社内のサーバーに置くこともご相談できます' },
+  { label: 'AI', value: 'お客様が AI の会社と直接契約し、その鍵（API キー）を設定して使います' },
+  { label: 'つなぎ込み', value: '今お使いのソフトとのつなぎ込みは、当社が設定します' },
   { label: '使う道具', value: 'パソコンのブラウザ、スマートフォン、LINE' },
   { label: '提供の状況', value: '提供前です。先行導入のご相談を受け付けています' },
 ];
@@ -58,7 +61,7 @@ const points = [
   {
     no: '04',
     title: '今のソフトは、そのままつなぐ',
-    body: '会計・請求・メール・勤怠など、今お使いのソフトを乗り換える必要はありません。つなげないものは、表のファイルで取り込みます。',
+    body: '会計・請求・メール・勤怠など、今お使いのソフトを乗り換える必要はありません。つなぎ込みの設定は当社が行います。つなげないものは、表のファイルで取り込みます。',
   },
   {
     no: '05',
@@ -171,7 +174,7 @@ const screens = [
   { src: `${IMG}/06_alerts.jpg`, w: 1440, h: 1000, title: '知らせの一覧', caption: '決まりで拾った知らせ、人が出した知らせ、AI が記録から拾った知らせを重い順に並べます。AI が重大と見た理由と、返事の案（下書き）も見られます。', ai: true },
   { src: `${IMG}/07_minutes.jpg`, w: 1440, h: 1000, title: '議事録', caption: '録音を文字にし、話者を分けます。AI が議事録の下書きを作り、人が直して完了にします。決まったことは案件に入ります。', ai: true },
   { src: `${IMG}/08_mail-sorting.jpg`, w: 1440, h: 1000, title: 'メールの仕分け', caption: '届いた仕事のメールを、どの案件の話か AI が候補を出します。決めるのは人です。メールを読む AI は、案件の記録を書き換えません。', ai: true },
-  { src: `${IMG}/09_data-connections.jpg`, w: 1440, h: 1000, title: 'データのつながり', caption: 'どのソフトからどの数字を読んでいるか、そろうと何が分かるようになるかを見せます。つなげないものはファイルで取り込みます。' },
+  { src: `${IMG}/09_data-connections.jpg`, w: 1440, h: 1000, title: 'データのつながり', caption: 'どのソフトからどの数字を読んでいるか、つながっている状態（正常・要対応・最後に読んだ時刻）と、そろうと何が分かるかを見せます。つなぎ込みの設定は当社が行います。足したいときは、この画面から当社に頼めます。' },
 ];
 
 const stagesSets = [
@@ -213,15 +216,37 @@ const bansoRange = [
   ['見たい数字', 'トップ10まで'],
 ];
 
-const customerTodo = ['数字の担当者を決める', '各ソフトの管理者の許可を出す', '社員の同意を取る', '案件番号を今のソフトにも書く'];
+const customerTodo = ['数字の担当者を決める', 'サーバー（AWS などのクラウド）と AI の会社を契約する（手順はご案内します）', '各ソフトの管理者の方に、許可の操作だけしていただく（手順はご案内します）', '社員の同意を取る', '案件番号を今のソフトにも書く'];
 
 const lifecycle = [
   ['契約の前', '無料のご相談。使っているソフトの一覧を見て、つなげるかをその場でお伝えします'],
   ['1〜6か月目', '伴走。2か月目の終わりに納品します'],
-  ['毎日', '予備の写し（バックアップ）を取ります。動きを見張り、止まったら当社に知らせが来ます'],
-  ['更新のとき', '全社に一括で配ります。不具合が出たら前の版に戻します'],
+  ['毎日', '保守の契約中は、予備の写し（バックアップ）を取ります。動きを見張り、止まったら当社に知らせが来ます'],
+  ['更新のとき', '保守の契約中は、新しい版を配ります。不具合が出たら前の版に戻します。新しい機能の追加は別途お見積りです'],
+  ['保守を終えたら', 'そのまま使い続けられます。新しい版・不具合の直し・つなぎ先の変更への対応は、保守の契約中だけです'],
   ['いつでも', '社長は、社長が見られる範囲のデータを書き出せます（自社の控えとして）'],
   ['解約のとき', '会社のデータを、表・添付と録音・設定と変更の記録に分けてお渡しします'],
+];
+
+const priceItems = [
+  { name: 'ライセンスの一括購入', note: '1社・100名まで使う権利', inc: '165万円', exc: '150万円' },
+  { name: '導入の設定・研修', note: '1〜3か月目', inc: '77万円', exc: '70万円' },
+  { name: '活用の支援', note: '4〜6か月目', inc: '46万2,000円', exc: '42万円' },
+  { name: '保守（1年分）', note: '', inc: '39万6,000円', exc: '36万円' },
+];
+
+const priceExtras = [
+  'サーバー代：お客様が AWS などのクラウドを直接契約し、お支払いください',
+  'AI の利用料：お客様が AI の会社と直接契約し、その鍵（API キー）を設定してお使いください',
+  '新しい機能の追加：別途お見積り',
+  '追加のつなぎ込み（伴走の範囲を超えるもの）：別途お見積り',
+];
+
+const priceTerms = [
+  '1社・100名まで使えます。101名以上はご相談ください。',
+  'ライセンスは使う権利（使用許諾）です。著作権は WAKU BUILD株式会社にあります。',
+  '保守の契約を終えても、使い続けられます。新しい版・不具合の直し・つなぎ先の変更への対応は、保守の契約中だけです。',
+  'つなぎ込みの設定は、当社が行います。',
 ];
 
 const safety = [
@@ -230,7 +255,7 @@ const safety = [
   { title: 'メールを読む AI は書き換えない', body: 'メールに悪い指示が紛れ込んでも、台帳を書き換えられないようにしています。AI がするのは候補を出すところまでです。' },
   { title: '録音は同意があるときだけ', body: '録音を始める前に、同意の確認を出します。商談の録音を本人だけが見られる設定もできます。' },
   { title: '記録が残る', body: 'だれが何を見たか・変えたかを記録します。' },
-  { title: '外に渡る情報も正直に', body: '毎朝の知らせなど、製品が動かす AI は、外部の AI の会社に情報を送って処理します。LINE で送ったものは LINE の会社を通ります。導入のときに、何がどこへ渡るかをご説明します。' },
+  { title: '外に渡る情報も正直に', body: '毎朝の知らせなど、製品が動かす AI は、お客様が契約した AI の会社に情報を送って処理します。LINE で送ったものは LINE の会社を通ります。導入のときに、何がどこへ渡るかをご説明します。' },
 ];
 ---
 
@@ -477,7 +502,7 @@ const safety = [
         </div>
         <div class="rounded-2xl p-5 bg-primary text-white flex flex-col">
           <p class="text-xs font-bold text-accent-text mb-1">MIEROOT（お客様ごとの専用環境）</p>
-          <p class="text-xs text-white/70 mb-3">つなぐ部品・ファイル取り込みで集める</p>
+          <p class="text-xs text-white/70 mb-3">当社が設定したつなぎ込み・ファイル取り込みで集める</p>
           <ul class="space-y-2 flex-1">
             <li class="rounded-lg bg-white/10 px-3 py-2 text-sm">土台：ログイン・見られる範囲・記録</li>
             <li class="rounded-lg bg-white/10 px-3 py-2 text-sm">会社の数字の置き場（他社と混ざらない）</li>
@@ -628,7 +653,7 @@ const safety = [
       <SectionLabel
         label="CONNECT"
         heading="今のソフトは、乗り換えずにつなぐ"
-        description="下のソフトは、つなぐ対応を予定しているものです。つなげるかどうかは、お使いのプランや契約によって変わります。導入の前に、1つずつ確かめてお伝えします。"
+        description="下のソフトは、つなぐ対応を予定しているものです。つなげるかどうかは、お使いのプランや契約によって変わります。導入の前に、1つずつ確かめてお伝えします。つなぎ込みの設定は、当社が行います。"
       />
       <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {connectGroups.map((g) => (
@@ -649,6 +674,14 @@ const safety = [
           </p>
         </div>
       </div>
+      <div class="mt-8 bg-[#f7f7f5] rounded-2xl p-6 md:p-8">
+        <h3 class="font-bold text-lg text-primary mb-4">つなぎ込みは、当社が設定します</h3>
+        <ul class="space-y-2 text-sm leading-relaxed">
+          <li>・お客様の画面で見られるのは、つながっている状態です（正常・要対応・ファイルで取り込み・最後に読んだ時刻・そろっている数字）。</li>
+          <li>・つなぎ先を足したいときや、止まっているときは、当社にご依頼ください。伴走の期間中は伴走の中で行います。それ以外の追加のつなぎ込みは、別途お見積りです。</li>
+          <li>・Google Workspace・Microsoft 365 など、お客様の管理者の許可が要るものは、当社が手順をご案内します。管理者の方には、許可の操作だけしていただきます。</li>
+        </ul>
+      </div>
       <p class="mt-6 text-xs text-slate-500">記載の製品名は、各社の商標または登録商標です。</p>
     </div>
   </section>
@@ -659,7 +692,7 @@ const safety = [
       <SectionLabel
         label="ONBOARDING"
         heading="導入の流れ：当社の人が伴走します"
-        description="数字をつなぐ作業は、当社の人が一緒に行います。標準は6か月です。2か月目の終わりに納品し、最初の数字が毎日画面に出始めます。"
+        description="数字をつなぐ作業は、当社の人が行います。標準は6か月です。2か月目の終わりに納品し、最初の数字が毎日画面に出始めます。"
       />
       <ol class="mt-10 relative space-y-4 md:space-y-0 md:grid md:grid-cols-3 md:gap-4">
         {onboarding.map((o) => (
@@ -686,7 +719,7 @@ const safety = [
             ))}
           </dl>
           <p class="mt-4 text-xs text-slate-500 leading-relaxed">
-            データがどこまでそろったかは、画面で見られます（例：「つながっている数字 7/10」）。プログラムの改修、範囲を超えるつなぎ込み、経営そのものの相談は、伴走の外です。最初の1か月で元のデータを見て、範囲に収まらないときは、その時点でご相談します。
+            データがどこまでそろったかは、画面で見られます（例：「つながっている数字 7/10」）。プログラムの改修・新しい機能の追加、範囲を超える追加のつなぎ込み（どちらも別途お見積り）、経営そのものの相談は、伴走の外です。最初の1か月で元のデータを見て、範囲に収まらないときは、その時点でご相談します。
           </p>
         </div>
         <div class="space-y-8">
@@ -731,8 +764,62 @@ const safety = [
   <section id="price" class="py-16 md:py-24 bg-[#f7f7f5] scroll-mt-4">
     <div class="section-container">
       <SectionLabel label="PRICE" heading="料金" />
-      <div class="mt-10 bg-white rounded-2xl border-2 border-dashed border-slate-300 p-10 md:p-14 text-center">
-        <p class="font-bold text-lg md:text-xl text-[#464646]">料金は準備中です（決まりしだい掲載します）</p>
+      <div class="mt-10 grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-6">
+        <div class="bg-white rounded-2xl p-6 md:p-8">
+          <p class="text-xs font-bold text-slate-500">1年目</p>
+          <h3 class="font-bold text-xl md:text-2xl text-primary mt-1">導入プラン（伴走6か月つき）</h3>
+          <p class="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span class="font-display font-bold text-3xl md:text-4xl text-[#464646]">327万8,000円</span>
+            <span class="text-sm font-bold">（税込）</span>
+            <span class="text-sm text-slate-500">税抜 298万円</span>
+          </p>
+          <p class="mt-2 text-sm">1社・100名まで（101名以上はご相談ください）</p>
+          <table class="mt-6 w-full text-sm">
+            <caption class="sr-only">導入プランの内訳</caption>
+            <thead>
+              <tr class="border-b border-slate-200 text-left text-xs text-slate-500">
+                <th class="py-2 pr-3 font-bold">内訳</th>
+                <th class="py-2 pl-3 font-bold text-right whitespace-nowrap">税込（税抜）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              {priceItems.map((it) => (
+                <tr>
+                  <td class="py-3 pr-3"><span class="font-bold">{it.name}</span>{it.note && <span class="block text-xs text-slate-500 mt-0.5">{it.note}</span>}</td>
+                  <td class="py-3 pl-3 text-right whitespace-nowrap"><span class="font-bold">{it.inc}</span><span class="block text-xs text-slate-500 mt-0.5">（{it.exc}）</span></td>
+                </tr>
+              ))}
+              <tr class="border-t-2 border-slate-200">
+                <td class="py-3 pr-3 font-bold">合計</td>
+                <td class="py-3 pl-3 text-right whitespace-nowrap"><span class="font-bold">327万8,000円</span><span class="block text-xs text-slate-500 mt-0.5">（298万円）</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl p-6 md:p-8">
+            <p class="text-xs font-bold text-slate-500">2年目から</p>
+            <h3 class="font-bold text-xl text-primary mt-1">保守</h3>
+            <p class="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span class="font-display font-bold text-2xl md:text-3xl text-[#464646]">月3万3,000円</span>
+              <span class="text-sm font-bold">（税込）</span>
+              <span class="text-sm text-slate-500">税抜 月3万円</span>
+            </p>
+            <p class="mt-3 text-sm leading-relaxed">不具合の対応、動きの見張り、予備の写し（バックアップ）、お問い合わせ、つなぎ先の変更への対応。</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 md:p-8">
+            <h3 class="font-bold text-lg text-primary mb-3">お客様に別にかかるもの</h3>
+            <ul class="space-y-2 text-sm leading-relaxed">
+              {priceExtras.map((t) => <li class="flex gap-2"><span class="text-primary shrink-0">・</span><span>{t}</span></li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="mt-6 bg-white rounded-2xl p-6 md:p-8">
+        <h3 class="font-bold text-lg text-primary mb-3">条件</h3>
+        <ul class="space-y-2 text-sm leading-relaxed">
+          {priceTerms.map((t) => <li class="flex gap-2"><span class="text-primary shrink-0">・</span><span>{t}</span></li>)}
+        </ul>
       </div>
     </div>
   </section>
@@ -747,6 +834,9 @@ const safety = [
         </p>
         <p class="mt-3 text-white/80 text-sm leading-relaxed">
           登録の状況は、このページでお知らせします。
+        </p>
+        <p class="mt-5 rounded-xl bg-white/10 p-4 text-white text-sm leading-relaxed">
+          登録された場合の例：補助率1/2の会社では、導入プラン（税抜298万円）のうち最大149万円が後から戻る見込みです（補助金は後払いです。制度の条件は年度で変わります）。
         </p>
       </div>
     </div>
