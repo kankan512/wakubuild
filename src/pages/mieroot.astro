@@ -1,0 +1,790 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+
+// MIEROOT（ミエルート）紹介ページ
+// 元の資料：wb-products/wb-dashbord/docs/01_製品概要_たたき台_v5.md
+// 注意：
+// - 製品は提供前。「導入実績」「〇社が導入」「補助金の対象」とは書かない。提供開始日も書かない
+// - 補助金は「登録を準備中」まで
+// - 料金は決め直し中のため、枠だけ置いて「準備中」にしている
+// - 画像は仮（mock/claude/review/shots_rfinal）。差し替えは mock/tools/site_images.sh で同じファイル名に上書きする
+
+const IMG = '/images/mieroot';
+
+const navLinks = [
+  { href: '#points', label: '特長' },
+  { href: '#case', label: '案件が見える' },
+  { href: '#roles', label: '役割ごとの画面' },
+  { href: '#flow', label: '毎日の使い方' },
+  { href: '#features', label: '機能の一覧' },
+  { href: '#screens', label: '画面' },
+  { href: '#connect', label: 'つなぎ先' },
+  { href: '#onboarding', label: '導入の流れ' },
+  { href: '#price', label: '料金' },
+  { href: '#subsidy', label: '補助金' },
+];
+
+const productInfo = [
+  { label: '製品名', value: 'MIEROOT（ミエルート）' },
+  { label: '開発元', value: 'WAKU BUILD株式会社' },
+  { label: 'プラン名', value: '準備中（料金とあわせて掲載します）' },
+  { label: 'どんな製品か', value: '会社の数字・案件・メールを1か所に集め、役割ごとに毎朝見せるダッシュボード（経営の見える化の道具）' },
+  { label: '使う会社', value: '中小企業。建築系（内装・建築）、製造業、店舗ビジネス（小売・飲食・美容など）' },
+  { label: '使う人', value: '社長、部長・マネージャー・店長、担当者（営業・現場・製造・販売・事務）' },
+  { label: '置き場所', value: 'お客様ごとの専用環境（クラウド。AWS・Google Cloud が中心）。社内のサーバーに置くこともご相談できます' },
+  { label: '使う道具', value: 'パソコンのブラウザ、スマートフォン、LINE' },
+  { label: '提供の状況', value: '提供前です。先行導入のご相談を受け付けています' },
+];
+
+const points = [
+  {
+    no: '01',
+    title: '会社の数字と案件が、毎朝見える',
+    body: '売上・粗利・お金の出入り・案件の進み具合を、毎朝まとめて画面に出します。月末の締めを待たずに、今の会社の様子が分かります。',
+  },
+  {
+    no: '02',
+    title: 'AI が先回りして、問題の芽を知らせる',
+    body: '「仕様変更のメールにだれも返していない」「入金が遅れている」など、手遅れになる前に知らせます。どの知らせにも、もとになった記録が付きます。',
+    ai: true,
+  },
+  {
+    no: '03',
+    title: 'いちばんの売りは「案件が見える」',
+    body: 'お金だけでなく、案件の中で何が起きているかが見えます。経緯・まだ決まっていないこと・関係者が、案件ごとに1か所にたまります。',
+  },
+  {
+    no: '04',
+    title: '今のソフトは、そのままつなぐ',
+    body: '会計・請求・メール・勤怠など、今お使いのソフトを乗り換える必要はありません。つなげないものは、表のファイルで取り込みます。',
+  },
+  {
+    no: '05',
+    title: 'AI は下書き。決めるのは人',
+    body: 'AI が出すのは案と下書きまでです。知らせの判断、メールの取り込み先、評価の点数など、最後に決めるのは必ず人です。',
+  },
+];
+
+const problems = [
+  '売上や粗利が分かるのは、月末の締めのあと',
+  '案件がどこで止まっているか、担当に聞かないと分からない',
+  'お客様からのメールに、だれも返していなかった',
+  '打ち合わせで決まったことが、そのままになっている',
+  '出来合いのソフトは会社のやり方に合わない。一から作るのは高くて怖い',
+];
+
+const caseItems = [
+  { title: '案件のお金', body: '受注額・粗利・未請求・入金待ち・赤字の見込み' },
+  { title: '段階', body: '引き合いから入金まで、今どこにいるか。会社ごとに使う段階を選べます' },
+  { title: '経緯', body: 'メール・議事録・電話・LINE・メモが、案件にたまります' },
+  { title: 'まだ決まっていないこと', body: 'だれが・いつまでに確かめるか。期限が近づくと知らせます' },
+  { title: '関係者と担当', body: 'お客様・協力業者・社内の担当' },
+  { title: '止まっている案件', body: '段階ごとに「何日動いていないか」を見て知らせます' },
+  { title: '部下の案件の危ないところ', body: '部長が、部下の抱える案件を一覧で見られます' },
+  { title: 'メールや議事録から問題の芽', body: '例：仕様変更のメールに、だれも返していない', ai: true },
+];
+
+const roles = [
+  {
+    role: '社長',
+    rows: [
+      ['今日の目標', '今日決めること（例：赤字になりそうな案件の対応を決める）'],
+      ['今の数字', '売上・粗利・お金の出入り・受注残（受けたがまだ終わっていない仕事の額）'],
+      ['この先の見込み', '今月の着地見込み、お金が一番少なくなる日と金額'],
+      ['現場の声', '「助けて」の件数'],
+      ['次の行動', '手元の AI で、会社の数字をもとに壁打ち'],
+    ],
+  },
+  {
+    role: '部長・マネージャー・店長',
+    rows: [
+      ['今日の目標', '部・店の今日の目標と、今日声をかける人'],
+      ['今の数字', '部下ごとの数字と、抱えている量'],
+      ['この先の見込み', '遅れそうな案件、抱えすぎの部下、負担が増えているサインが出ている部下'],
+      ['現場の声', '「助けて」「詰まり中」「24時間 返事なし」の部下と、その中身'],
+      ['次の行動', '「だれに・何を声かけするか」の案（AI の下書き）'],
+    ],
+  },
+  {
+    role: '担当者',
+    rows: [
+      ['今日の目標', '今日やる数（例：電話20件・見積2件）'],
+      ['今の数字', '自分の目標との差'],
+      ['この先の見込み', '期限が近いのに決まっていないこと'],
+      ['現場の声', '自分から「助けて」を出す（LINE で1回押すだけ）'],
+      ['次の行動', '今日のやること一覧'],
+    ],
+  },
+];
+
+const before = [
+  '数字は会計ソフト、案件は Excel、やり取りはメールと LINE にばらばら',
+  '社長が数字を見られるのは、月末の締めのあと',
+  '案件の様子は、担当に聞かないと分からない',
+  '問題に気づくのは、お客様から言われてから',
+];
+const after = [
+  '今のソフトはそのまま。数字と記録が毎朝1か所に集まる',
+  '社長・部長・担当が、それぞれの画面で今日の数字を見る',
+  '案件の経緯とまだ決まっていないことが、案件ごとに見える',
+  'AI と決まりが、問題の芽を先に知らせる。決めるのは人',
+];
+
+const daily = [
+  { time: '毎朝 6:00', title: '数字を集める', body: 'つないだソフト（会計・請求・メール・勤怠・LINE など）から、新しい数字と記録を取り込みます。' },
+  { time: '毎朝', title: '問題の芽を拾う', body: '決まり（期限・日数・金額）で拾う知らせと、AI が記録を読んで拾う知らせを作ります。', ai: true },
+  { time: '8:30', title: 'それぞれの画面で見る', body: '社長・部長・担当者が、今日の目標・今の数字・これから起きそうな問題を見ます。スマホでも見られます。' },
+  { time: '日中', title: '記録がたまる', body: 'メール・議事録・電話のメモ・LINE の日報や写真が、案件にたまります。困ったら LINE で「助けて」。' },
+  { time: '決める', title: '人が決める', body: '知らせには、もとの記録と AI の案（下書き）が付きます。案を見て、人が決めます。' },
+  { time: '育てる', title: '知らせを育てる', body: '知らせに「役に立った／外れ」を押します。押した結果で、知らせの出し方を直していきます。' },
+];
+
+const sources = ['会計・請求', 'メール・カレンダー・ドライブ', '業種のソフト（工程・POS・生産管理など）', 'LINE・日報・写真・録音', '表のファイル（CSV・Excel）'];
+
+type Feature = { scene: string; name: string; desc: string; ai?: boolean; later?: boolean };
+const features: Feature[] = [
+  { scene: '朝いちばん・経営の判断', name: '役割ごとのダッシュボード', desc: '社長・部長・担当者それぞれに、今日の目標・今の数字・この先の見込みを出します。数字を押すと、中身の一覧が開きます。' },
+  { scene: '問題を早くつかむ', name: '決まりで拾う知らせ', desc: '期限が近いのに決まっていない、何日も動いていない案件、入金の遅れ、粗利の基準を下回る見積り、お金が決めた額を下回る日などを知らせます。' },
+  { scene: '問題を早くつかむ', name: 'AI が記録から拾う知らせ', desc: 'メール・議事録・日報を AI が読み、問題になりそうなことを拾います。どの知らせにも、もとになった記録が付きます。', ai: true },
+  { scene: '問題を早くつかむ', name: 'お知らせの一覧と通知', desc: '知らせを重い順に一覧にし、スマホや LINE に届けます。「役に立った／外れ」を押して育てます。' },
+  { scene: '案件を進める', name: '案件の管理', desc: '登録・段階・見積・関係者・案件番号。経緯とまだ決まっていないことが、案件ごとにたまります。' },
+  { scene: 'メールが届いたとき', name: 'メールの仕分けと取り込み', desc: 'どの案件の話か、AI が候補を出します。決まりで確実に当たるものだけ自動で入れ、ほかは担当者が選びます。宣伝・私用は取り込みません。', ai: true },
+  { scene: '記録を足すとき', name: '手で足す・ファイルで取り込む', desc: '電話のメモ、FAX の写し、写真を足せます。表のファイル（CSV・Excel）も取り込めます。' },
+  { scene: '現場から', name: 'LINE で日報・写真・録音・「助けて」', desc: 'いつもの LINE から送れます。知らせも LINE で受け取れます。' },
+  { scene: '現場の声を聞く', name: '現場の声の画面と相談箱', desc: '「助けて」「詰まり中」「24時間 返事なし」を1画面に集めます。相談箱（名前付き・匿名）もあります。評価には使いません。' },
+  { scene: '打ち合わせのあと', name: '議事録の作成と管理', desc: '録音を文字にし、AI が議事録の下書き（決定事項・未決事項・やること）を作ります。人が確かめて「承認して完了」にします。', ai: true },
+  { scene: '仕事を回す', name: 'やることの依頼と期限', desc: 'やることの依頼・受け取り・期限。議事録から、やることの候補を AI が出します。', ai: true },
+  { scene: '探すとき', name: '横断して探す', desc: '案件・お客様・メール・議事録・やることを、言葉で横断して探せます。' },
+  { scene: '経営の相談', name: '手元の AI から会社の数字に聞く', desc: '社長は、対応する AI から会社の数字に聞いて壁打ちができます。社員も、自分に許された範囲だけ聞けます。', ai: true },
+  { scene: '人の様子を見る', name: '負担が増えていないか確かめるサイン', desc: '残業の増加・連続出勤・有給が取れていないとき、部長に知らせます（勤怠のソフトとつながる場合）。評価には使いません。', later: true },
+  { scene: '評価の時期', name: '評価の下書き', desc: '記録から材料を集め、AI が点数とコメントの下書きを作ります。最終の判断は人がします。材料が少ない人には点数を出しません。', ai: true, later: true },
+  { scene: '店舗の接客', name: 'お客様カルテ・接客と商談の記録・月の行動計画', desc: '店舗ビジネスでは、案件の代わりにこれらを台帳にします。', later: true },
+  { scene: '会社の管理', name: '土台（ログイン・見られる範囲・記録・書き出し）', desc: 'だれが何を見られるかを決めます。だれが何を見た・変えたかを記録します。データは表の形で書き出せます。' },
+];
+
+const screens = [
+  { src: `${IMG}/01_president-home.jpg`, w: 1440, h: 1000, title: '社長のホーム', caption: '今日決めること、売上の着地見込み、粗利、お金の見通し、案件の流れを1画面で見ます。決めることには AI の案（下書き）と、もとになった記録が付きます。', ai: true },
+  { src: `${IMG}/05_case-detail.jpg`, w: 1440, h: 1000, title: '案件の中身', caption: 'いまの段階、着工までの日数、まだ決まっていないこと、返していないメール、粗利率。経緯（メール・議事録・電話・LINE）が時系列でたまります。', ai: true },
+  { src: `${IMG}/02_manager-home.jpg`, w: 1440, h: 1000, title: '部長のホーム', caption: '現場の声（「助けて」「詰まり中」「返事なし」）と、部下が抱えている案件の危ないところ。今日声をかける人の案を AI が出します。', ai: true },
+  { src: `${IMG}/06_alerts.jpg`, w: 1440, h: 1000, title: '知らせの一覧', caption: '決まりで拾った知らせ、人が出した知らせ、AI が記録から拾った知らせを重い順に並べます。AI が重大と見た理由と、返事の案（下書き）も見られます。', ai: true },
+  { src: `${IMG}/07_minutes.jpg`, w: 1440, h: 1000, title: '議事録', caption: '録音を文字にし、話者を分けます。AI が議事録の下書きを作り、人が直して完了にします。決まったことは案件に入ります。', ai: true },
+  { src: `${IMG}/08_mail-sorting.jpg`, w: 1440, h: 1000, title: 'メールの仕分け', caption: '届いた仕事のメールを、どの案件の話か AI が候補を出します。決めるのは人です。メールを読む AI は、案件の記録を書き換えません。', ai: true },
+  { src: `${IMG}/09_data-connections.jpg`, w: 1440, h: 1000, title: 'データのつながり', caption: 'どのソフトからどの数字を読んでいるか、そろうと何が分かるようになるかを見せます。つなげないものはファイルで取り込みます。' },
+];
+
+const stagesSets = [
+  { name: '建築系（内装・建築）', stages: ['引き合い', '現地調査*', '設計・図面*', '見積', '内示', '受注（契約）', '着工前の準備*', '工事中', '完工・検査', '引き渡し*', '請求', '入金', 'アフター*'] },
+  { name: '製造業', stages: ['引き合い', '見積', '設計・図面承認*', '試作*', '内示', '受注（確定注文）', '生産計画', '材料手配*', '外注加工*', '製造', '検査', '出荷・納品', '請求', '入金'] },
+  { name: '店舗ビジネス', stages: ['集客', '来店・予約', '接客', '商談*', '購入', '後追い*', '再来店', '休眠*'] },
+];
+
+const alertKinds = [
+  { title: '決まりで拾う', body: '日付や数字を比べて拾います。期限切れ、何日も動いていない案件、入金の遅れ、粗利の基準を下回る見積り、お金が足りなくなる日など。初日から出します。' },
+  { title: '人が出す', body: '社員が LINE や画面から「助けて」「詰まり中」を出します。AI が拾うより早く、本人が出せる道です。' },
+  { title: 'AI が記録から拾う', body: 'メール・議事録・日報を AI が読み、問題になりそうなことを拾います。データがそろってから出します。', ai: true },
+];
+
+const connectGroups = [
+  { name: '会計・請求・経費', items: ['マネーフォワード クラウド（会計・請求書・経費）', 'freee（会計・請求書・人事労務）', 'Misoca', 'board'] },
+  { name: 'メール・予定・ファイル（Google Workspace）', items: ['Gmail', 'Google カレンダー', 'Google ドライブ', 'Google Meet の文字起こし'] },
+  { name: '人事・勤怠・ワークフロー', items: ['SmartHR', 'KING OF TIME', 'ジョブカン勤怠', 'ジョブカンワークフロー', 'X-point'] },
+  { name: '営業・電話', items: ['HubSpot', 'Zoho CRM', 'Sansan', 'MiiTel'] },
+  { name: 'チャット・タスク・ファイル', items: ['Slack', 'Backlog', 'Asana', 'Trello', 'Notion', 'Dropbox'] },
+  { name: '店舗・決済・LINE', items: ['スマレジ', 'Square', 'Stripe', 'LINE 公式アカウント'] },
+  { name: '建築系の業種ソフト', items: ['ANDPAD（まずはファイルでの取り込み）'] },
+];
+
+const onboarding = [
+  { month: '0か月目', title: '聞き取り', body: '使っているソフトと、見たい数字を聞き取ります。', done: '業種の型・役割・見たい数字の案がある' },
+  { month: '1か月目', title: '環境を立てる', body: '専用の環境を立てます。どこに何の数字があるか調べ、「正しい数字」の決め方と案件番号の決まりを決めます。', done: '見たい数字トップ10と、その元のデータが決まっている' },
+  { month: '2か月目', title: 'つなぎ始める・納品', body: 'つなぎ始め、業種の型・役割・仕事の流れを設定します。入力の道を決めます。月末に納品します。', done: '最初の数字が毎日画面に出る' },
+  { month: '3か月目', title: '残りをつなぐ・研修', body: '残りをつなぎ、知らせを入れます。社員の研修をします。', done: 'トップ10が毎日画面に出る' },
+  { month: '4か月目', title: '使ってもらう', body: '決まりで拾う知らせを、毎日使ってもらいます。', done: '担当者が知らせを毎日使っている' },
+  { month: '5〜6か月目', title: '直して仕上げる', body: '使われ方を見て直します。AI の知らせを入れ、手元の AI をつなぎます。', done: '「役に立った」の割合が、決めた目標を超える' },
+];
+
+const bansoRange = [
+  ['つなぐ先の数', '6つまで（同じ会社のソフトは1つと数えます。ファイルでの取り込みは数えません）'],
+  ['取り込む過去のデータ', '1年分まで'],
+  ['打ち合わせ', '月2回・1回1時間まで'],
+  ['研修', '2回まで'],
+  ['見たい数字', 'トップ10まで'],
+];
+
+const customerTodo = ['数字の担当者を決める', '各ソフトの管理者の許可を出す', '社員の同意を取る', '案件番号を今のソフトにも書く'];
+
+const lifecycle = [
+  ['契約の前', '無料のご相談。使っているソフトの一覧を見て、つなげるかをその場でお伝えします'],
+  ['1〜6か月目', '伴走。2か月目の終わりに納品します'],
+  ['毎日', '予備の写し（バックアップ）を取ります。動きを見張り、止まったら当社に知らせが来ます'],
+  ['更新のとき', '全社に一括で配ります。不具合が出たら前の版に戻します'],
+  ['いつでも', '社長は、社長が見られる範囲のデータを書き出せます（自社の控えとして）'],
+  ['解約のとき', '会社のデータを、表・添付と録音・設定と変更の記録に分けてお渡しします'],
+];
+
+const safety = [
+  { title: 'お客様ごとの専用環境', body: '1社ごとに環境を立てます。他社のデータとは混ざりません。' },
+  { title: 'AI も、画面と同じ範囲だけ', body: '手元の AI から読めるのは、その人が画面で見られる範囲だけです。AI が作った要約や知らせも、元の記録の見られる範囲を引き継ぎます。' },
+  { title: 'メールを読む AI は書き換えない', body: 'メールに悪い指示が紛れ込んでも、台帳を書き換えられないようにしています。AI がするのは候補を出すところまでです。' },
+  { title: '録音は同意があるときだけ', body: '録音を始める前に、同意の確認を出します。商談の録音を本人だけが見られる設定もできます。' },
+  { title: '記録が残る', body: 'だれが何を見たか・変えたかを記録します。' },
+  { title: '外に渡る情報も正直に', body: '毎朝の知らせなど、製品が動かす AI は、外部の AI の会社に情報を送って処理します。LINE で送ったものは LINE の会社を通ります。導入のときに、何がどこへ渡るかをご説明します。' },
+];
+---
+
+<Layout
+  title="MIEROOT（ミエルート） | WAKU BUILD"
+  description="MIEROOT（ミエルート）は、WAKU BUILD株式会社が開発する中小企業向けのダッシュボードです。会社の数字と案件が毎朝見え、AI が先回りして問題の芽を知らせます。先行導入のご相談を受け付けています。"
+  pathname="/mieroot"
+>
+  <PageHero
+    title="MIEROOT"
+    subtitle="ミエルート｜会社の数字と案件が、毎朝見える"
+    description="WAKU BUILD株式会社が開発する、中小企業のためのダッシュボードです。"
+  />
+
+  <!-- Intro -->
+  <section class="py-16 md:py-24 bg-white">
+    <div class="section-container">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+        <div class="space-y-6">
+          <span class="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-sm font-bold text-[#464646]">
+            先行導入のご相談を受け付けています
+          </span>
+          <h2 class="font-sans font-bold text-[#464646] text-2xl md:text-3xl leading-snug">
+            会社の数字と案件を1か所に集め、<br class="hidden sm:block" />毎朝、役割ごとに見せます。
+          </h2>
+          <p class="text-base leading-relaxed">
+            社長・部長・担当者それぞれに、「今日の目標・今の数字・これから起きそうな問題」を毎朝見せます。AI が先回りして、問題の芽を知らせます。
+          </p>
+          <p class="text-base leading-relaxed">
+            いちばんの売りは、<strong class="text-primary">案件が見えること</strong>です。案件ごとの進み具合・やり取りの経緯・まだ決まっていないこと・お金が、1か所で見えます。
+          </p>
+          <p class="text-sm text-slate-500 leading-relaxed">
+            名前の由来：「見える（MIE）」＋「ルート（道筋）」。目標までの道筋と、問題の根っこ（ROOT）が見える、という意味を込めています。
+          </p>
+        </div>
+        <div class="card p-6 md:p-8">
+          <p class="section-label mb-4">PRODUCT</p>
+          <dl class="divide-y divide-slate-100">
+            {productInfo.map((item) => (
+              <div class="grid grid-cols-[6.5rem_1fr] sm:grid-cols-[8rem_1fr] gap-3 py-3 text-sm">
+                <dt class="font-bold text-primary">{item.label}</dt>
+                <dd class="leading-relaxed">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+
+      <!-- Page index -->
+      <nav class="mt-12 flex flex-wrap gap-2" aria-label="このページの目次">
+        {navLinks.map((l) => (
+          <a href={l.href} class="rounded-full border border-primary/30 bg-white px-4 py-1.5 text-sm font-semibold hover:bg-primary hover:text-white">
+            {l.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  <!-- Problems -->
+  <section class="py-16 md:py-24 bg-[#f7f7f5]">
+    <div class="section-container">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-start">
+        <div>
+          <p class="section-label text-slate-400 mb-4">PROBLEM</p>
+          <h2 class="font-sans font-bold text-2xl md:text-3xl text-[#464646] mb-6">こんなことはありませんか</h2>
+          <ul class="space-y-3">
+            {problems.map((p) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-1 w-5 h-5 rounded-full bg-white flex items-center justify-center shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-slate-400 block"></span>
+                </span>
+                <p class="text-base">{p}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-2xl bg-primary p-8 md:p-10">
+          <p class="section-label text-white/70 mb-4">SOLUTION</p>
+          <h3 class="font-sans font-bold text-xl md:text-2xl text-white mb-4">土台は出来上がり、仕上げは会社ごと</h3>
+          <p class="text-white/85 text-base leading-relaxed">
+            土台は出来上がった製品です。そのうえで、業種・役割・仕事の流れを、会社ごとに設定で合わせます。数字をつなぐ作業は、当社の人が伴走して行います。出来合いのソフトより会社に合い、一から作るより早く、安心して始められます。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Points -->
+  <section id="points" class="py-16 md:py-24 bg-white scroll-mt-4">
+    <div class="section-container">
+      <SectionLabel label="POINT" heading="MIEROOT の5つの特長" align="center" />
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {points.map((p) => (
+          <div class="bg-[#f7f7f5] rounded-2xl p-8 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display font-bold text-3xl text-primary">{p.no}</span>
+              {p.ai && <span class="ai-badge">AI</span>}
+            </div>
+            <h3 class="font-bold text-lg md:text-xl text-primary mb-3 leading-snug">{p.title}</h3>
+            <p class="text-sm leading-relaxed">{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Case -->
+  <section id="case" class="py-16 md:py-24 bg-[#f7f7f5] scroll-mt-4">
+    <div class="section-container">
+      <SectionLabel
+        label="CASE"
+        heading="いちばんの売り：案件が見える"
+        description="お金だけでなく、案件の中で何が起きているかが見えます。部長は、部下が抱える案件の危ないところを、手遅れになる前に見つけられます。"
+      />
+      <div class="mt-10 grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+        <figure class="lg:col-span-3">
+          <a href={`${IMG}/05_case-detail.jpg`} target="_blank" rel="noopener" class="block rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-md">
+            <img src={`${IMG}/05_case-detail.jpg`} width="1440" height="1000" alt="案件の中身の画面。段階、着工までの日数、まだ決まっていないこと、経緯の一覧" class="w-full h-auto" loading="lazy" decoding="async" />
+          </a>
+          <figcaption class="mt-3 text-sm leading-relaxed">
+            案件の中身の画面。経緯（メール・議事録・電話・LINE）と、まだ決まっていないことが1か所にたまります。
+            <span class="block text-xs text-slate-500 mt-1">※画面はイメージです。数字はすべて架空です。</span>
+          </figcaption>
+        </figure>
+        <ul class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+          {caseItems.map((c) => (
+            <li class="bg-white rounded-xl p-4 border border-slate-100">
+              <p class="font-bold text-primary text-sm flex items-center gap-2">
+                {c.title}{c.ai && <span class="ai-badge">AI</span>}
+              </p>
+              <p class="text-sm mt-1 leading-relaxed">{c.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Stages -->
+      <div class="mt-14">
+        <h3 class="font-bold text-xl md:text-2xl text-[#464646] mb-2">仕事の流れは、業種ごとの「最大の流れ」から選ぶ</h3>
+        <p class="text-sm leading-relaxed mb-6">
+          段階ごとに、使う・使わない、名前、進むのに必要な項目、何日止まったら知らせるかを設定できます。「見積 → 再見積」のような戻りや、「内示100個のうち60個だけ確定」のような一部だけ進むことも記録できます。
+        </p>
+        <div class="space-y-5">
+          {stagesSets.map((set) => (
+            <div class="bg-white rounded-2xl p-5 md:p-6">
+              <p class="font-bold text-primary mb-3">{set.name}</p>
+              <ol class="flex flex-wrap gap-2">
+                {set.stages.map((s) => {
+                  const optional = s.endsWith('*');
+                  return (
+                    <li class:list={[
+                      'rounded-full px-3 py-1 text-xs md:text-sm',
+                      optional ? 'border border-dashed border-slate-300 text-slate-500 bg-white' : 'bg-primary text-white',
+                    ]}>
+                      {optional ? s.slice(0, -1) : s}
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          ))}
+          <p class="text-xs text-slate-500">
+            <span class="inline-block w-3 h-3 rounded-full bg-primary align-middle mr-1"></span>最初から使う段階
+            <span class="inline-block w-3 h-3 rounded-full border border-dashed border-slate-400 align-middle ml-4 mr-1"></span>必要な会社だけ使う段階。どの段階からでも「失注」にできます。店舗ビジネスは、案件の代わりに来店・接客・購入を1回ずつ記録します。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roles -->
+  <section id="roles" class="py-16 md:py-24 bg-white scroll-mt-4">
+    <div class="section-container">
+      <SectionLabel
+        label="ROLE"
+        heading="役割ごとに、見えるものが変わる"
+        description="数字を押すと、その中身の一覧が開きます。数字だけで終わらせません。"
+      />
+      <div class="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {roles.map((r) => (
+          <div class="card overflow-hidden">
+            <p class="bg-primary text-white font-bold px-6 py-3">{r.role}</p>
+            <dl class="divide-y divide-slate-100 px-6">
+              {r.rows.map(([k, v]) => (
+                <div class="py-3">
+                  <dt class="text-xs font-bold text-primary">{k}</dt>
+                  <dd class="text-sm leading-relaxed mt-1">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+      <p class="mt-6 text-sm leading-relaxed">
+        社外の「見るだけ」の人（税理士・社労士など）を足すこともできます。人を並べて比べる画面を出すかどうかは、会社ごとに選べます。
+      </p>
+    </div>
+  </section>
+
+  <!-- Flow -->
+  <section id="flow" class="py-16 md:py-24 bg-[#f7f7f5] scroll-mt-4">
+    <div class="section-container">
+      <SectionLabel label="FLOW" heading="導入の前と後、毎日の使い方" />
+
+      <!-- Before / After -->
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-4 md:gap-6 items-stretch">
+        <div class="bg-white rounded-2xl p-6 md:p-8">
+          <p class="section-label text-slate-400 mb-3">BEFORE</p>
+          <h3 class="font-bold text-lg mb-4">導入の前</h3>
+          <ul class="space-y-3">
+            {before.map((b) => (
+              <li class="flex gap-3 text-sm leading-relaxed"><span class="text-slate-400 shrink-0">―</span>{b}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="flex items-center justify-center text-primary text-3xl font-bold" aria-hidden="true">
+          <span class="md:hidden">↓</span><span class="hidden md:inline">→</span>
+        </div>
+        <div class="rounded-2xl p-6 md:p-8 bg-primary text-white">
+          <p class="section-label text-accent-text mb-3">AFTER</p>
+          <h3 class="font-bold text-lg mb-4">導入の後</h3>
+          <ul class="space-y-3">
+            {after.map((a) => (
+              <li class="flex gap-3 text-sm leading-relaxed"><span class="text-accent shrink-0">●</span>{a}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Data flow -->
+      <h3 class="mt-16 font-bold text-xl md:text-2xl text-[#464646] mb-6">情報の流れ</h3>
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto_1.1fr_auto_1fr] gap-4 items-stretch">
+        <div class="bg-white rounded-2xl p-5">
+          <p class="text-xs font-bold text-slate-500 mb-3">会社の中にある情報</p>
+          <ul class="space-y-2">
+            {sources.map((s) => (
+              <li class="rounded-lg border border-slate-200 px-3 py-2 text-sm">{s}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="flex items-center justify-center text-primary text-2xl font-bold" aria-hidden="true">
+          <span class="lg:hidden">↓</span><span class="hidden lg:inline">→</span>
+        </div>
+        <div class="rounded-2xl p-5 bg-primary text-white flex flex-col">
+          <p class="text-xs font-bold text-accent-text mb-1">MIEROOT（お客様ごとの専用環境）</p>
+          <p class="text-xs text-white/70 mb-3">つなぐ部品・ファイル取り込みで集める</p>
+          <ul class="space-y-2 flex-1">
+            <li class="rounded-lg bg-white/10 px-3 py-2 text-sm">土台：ログイン・見られる範囲・記録</li>
+            <li class="rounded-lg bg-white/10 px-3 py-2 text-sm">会社の数字の置き場（他社と混ざらない）</li>
+            <li class="rounded-lg bg-white/10 px-3 py-2 text-sm">業務の台帳：案件・お客様・やること・メール・議事録</li>
+            <li class="rounded-lg bg-white/10 px-3 py-2 text-sm">業種の型：仕事の流れ・物差し・知らせの条件</li>
+          </ul>
+        </div>
+        <div class="flex items-center justify-center text-primary text-2xl font-bold" aria-hidden="true">
+          <span class="lg:hidden">↓</span><span class="hidden lg:inline">→</span>
+        </div>
+        <div class="bg-white rounded-2xl p-5">
+          <p class="text-xs font-bold text-slate-500 mb-3">見る・知る・聞く</p>
+          <ul class="space-y-2">
+            <li class="rounded-lg border border-slate-200 px-3 py-2 text-sm">役割ごとの画面（パソコン・スマホ）</li>
+            <li class="rounded-lg border border-slate-200 px-3 py-2 text-sm flex items-center justify-between gap-2">毎朝の先回りの知らせ <span class="ai-badge">AI</span></li>
+            <li class="rounded-lg border border-slate-200 px-3 py-2 text-sm">LINE への通知</li>
+            <li class="rounded-lg border border-slate-200 px-3 py-2 text-sm flex items-center justify-between gap-2">手元の AI から聞く（許された範囲だけ） <span class="ai-badge">AI</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Daily -->
+      <h3 class="mt-16 font-bold text-xl md:text-2xl text-[#464646] mb-6">毎日の使い方</h3>
+      <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {daily.map((d, i) => (
+          <li class="bg-white rounded-2xl p-6 relative">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-9 h-9 rounded-full bg-primary text-white font-display font-bold flex items-center justify-center shrink-0">{i + 1}</span>
+              <div>
+                <p class="text-xs font-bold text-slate-500">{d.time}</p>
+                <p class="font-bold text-primary flex items-center gap-2">{d.title}{d.ai && <span class="ai-badge">AI</span>}</p>
+              </div>
+            </div>
+            <p class="text-sm leading-relaxed">{d.body}</p>
+          </li>
+        ))}
+      </ol>
+
+      <!-- Alert kinds -->
+      <h3 class="mt-16 font-bold text-xl md:text-2xl text-[#464646] mb-6">先回りの知らせは3種類</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {alertKinds.map((k) => (
+          <div class="bg-white rounded-2xl p-6">
+            <p class="font-bold text-primary mb-2 flex items-center gap-2">{k.title}{k.ai && <span class="ai-badge">AI</span>}</p>
+            <p class="text-sm leading-relaxed">{k.body}</p>
+          </div>
+        ))}
+      </div>
+      <ul class="mt-6 space-y-2 text-sm leading-relaxed">
+        <li>・どの知らせにも、もとになった記録を付けます。</li>
+        <li>・AI の利用量には月の上限があります。上限に達すると、AI が記録から拾う知らせは止まり、止まっていることを画面に出します。決まりで拾う知らせと「助けて」は、上限に関係なく出続けます。</li>
+        <li>・「負担が増えていないか確かめるサイン」は、辞めるかどうかの予測ではありません。部長が声をかけるきっかけです。評価には使いません。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="py-16 md:py-24 bg-white scroll-mt-4">
+    <div class="section-container">
+      <SectionLabel
+        label="FEATURES"
+        heading="機能の一覧"
+        description="業務のどの場面で使うかと、機能の中身です。AI を使う機能には「AI」の印を付けています。"
+      />
+      <ul class="mt-8 space-y-3 md:hidden">
+        {features.map((f) => (
+          <li class="rounded-xl border border-slate-200 p-4">
+            <p class="text-xs text-slate-500">{f.scene}</p>
+            <p class="font-bold mt-1">{f.name}</p>
+            {(f.ai || f.later) && (
+              <p class="mt-1 flex flex-wrap gap-1">
+                {f.ai && <span class="ai-badge">AI</span>}
+                {f.later && <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-500">あとの版で追加</span>}
+              </p>
+            )}
+            <p class="text-sm leading-relaxed mt-2">{f.desc}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-10 hidden md:block overflow-x-auto rounded-2xl border border-slate-200">
+        <table class="w-full min-w-[640px] text-sm text-left">
+          <thead class="bg-primary text-white">
+            <tr>
+              <th scope="col" class="px-4 py-3 font-bold w-[9rem]">使う場面</th>
+              <th scope="col" class="px-4 py-3 font-bold w-[14rem]">機能</th>
+              <th scope="col" class="px-4 py-3 font-bold">中身</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {features.map((f, i) => (
+              <tr class={i % 2 === 1 ? 'bg-[#f7f7f5]' : 'bg-white'}>
+                <td class="px-4 py-3 align-top text-slate-500">{f.scene}</td>
+                <td class="px-4 py-3 align-top font-bold text-[#464646]">
+                  <span>{f.name}</span>
+                  <span class="mt-1 flex flex-wrap gap-1">
+                    {f.ai && <span class="ai-badge">AI</span>}
+                    {f.later && <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-500">あとの版で追加</span>}
+                  </span>
+                </td>
+                <td class="px-4 py-3 align-top leading-relaxed">{f.desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-xs text-slate-500">
+        「あとの版で追加」と書いた機能は、最初の版には入りません。業種・役割・仕事の流れ・項目・知らせの条件・目標値は、設定で会社ごとに合わせます。
+      </p>
+    </div>
+  </section>
+
+  <!-- Screens -->
+  <section id="screens" class="py-16 md:py-24 bg-[#f7f7f5] scroll-mt-4">
+    <div class="section-container">
+      <SectionLabel label="SCREENS" heading="画面" />
+      <p class="mt-4 inline-block rounded-lg bg-white border border-slate-200 px-4 py-2 text-sm font-bold">
+        画面はイメージです。数字はすべて架空です。
+      </p>
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+        {screens.map((s) => (
+          <figure class="bg-white rounded-2xl p-4 md:p-5 shadow-sm">
+            <a href={s.src} target="_blank" rel="noopener" class="block rounded-xl overflow-hidden border border-slate-200">
+              <img src={s.src} width={s.w} height={s.h} alt={`${s.title}の画面`} class="w-full h-auto" loading="lazy" decoding="async" />
+            </a>
+            <figcaption class="mt-4">
+              <p class="font-bold text-primary flex items-center gap-2">{s.title}{s.ai && <span class="ai-badge">AI</span>}</p>
+              <p class="text-sm leading-relaxed mt-1">{s.caption}</p>
+            </figcaption>
+          </figure>
+        ))}
+        <figure class="bg-white rounded-2xl p-4 md:p-5 shadow-sm grid grid-cols-[minmax(0,150px)_1fr] sm:grid-cols-[minmax(0,180px)_1fr] gap-5 items-start">
+          <a href={`${IMG}/03_staff-mobile_sp.jpg`} target="_blank" rel="noopener" class="block rounded-xl overflow-hidden border border-slate-200 w-full max-h-[300px] sm:max-h-[360px]">
+            <img src={`${IMG}/03_staff-mobile_sp.jpg`} width="390" height="1200" alt="担当者のスマホの画面" class="w-full h-auto" loading="lazy" decoding="async" />
+          </a>
+          <figcaption class="pt-1">
+            <p class="font-bold text-primary">担当者のスマホ</p>
+            <p class="text-sm leading-relaxed mt-1">今日の目標（電話・見積・訪問の数）、今日のやること、自分の案件で決まっていないこと。困ったら「助けて」を押すだけで、部長に届きます。</p>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="mt-6 text-xs text-slate-500">画面は開発中のものです。変わることがあります。画像を押すと大きく開きます。</p>
+    </div>
+  </section>
+
+  <!-- Connect -->
+  <section id="connect" class="py-16 md:py-24 bg-white scroll-mt-4">
+    <div class="section-container">
+      <SectionLabel
+        label="CONNECT"
+        heading="今のソフトは、乗り換えずにつなぐ"
+        description="下のソフトは、つなぐ対応を予定しているものです。つなげるかどうかは、お使いのプランや契約によって変わります。導入の前に、1つずつ確かめてお伝えします。"
+      />
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {connectGroups.map((g) => (
+          <div class="bg-[#f7f7f5] rounded-2xl p-6">
+            <p class="font-bold text-primary text-sm mb-3">{g.name}</p>
+            <ul class="flex flex-wrap gap-2">
+              {g.items.map((it) => (
+                <li class="rounded-full bg-white border border-slate-200 px-3 py-1 text-xs md:text-sm">{it}</li>
+              ))}
+            </ul>
+            <p class="mt-3 text-xs font-semibold text-slate-500">対応予定</p>
+          </div>
+        ))}
+        <div class="rounded-2xl p-6 bg-primary text-white">
+          <p class="font-bold text-accent-text text-sm mb-3">そのほかのソフト</p>
+          <p class="text-sm leading-relaxed">
+            つなぐ口が無いソフトも、表のファイル（CSV・Excel）を書き出せれば取り込めます。項目を対応づけて取り込む「汎用の取り込み」を用意する予定です。
+          </p>
+        </div>
+      </div>
+      <p class="mt-6 text-xs text-slate-500">記載の製品名は、各社の商標または登録商標です。</p>
+    </div>
+  </section>
+
+  <!-- Onboarding -->
+  <section id="onboarding" class="py-16 md:py-24 bg-[#f7f7f5] scroll-mt-4">
+    <div class="section-container">
+      <SectionLabel
+        label="ONBOARDING"
+        heading="導入の流れ：当社の人が伴走します"
+        description="数字をつなぐ作業は、当社の人が一緒に行います。標準は6か月です。2か月目の終わりに納品し、最初の数字が毎日画面に出始めます。"
+      />
+      <ol class="mt-10 relative space-y-4 md:space-y-0 md:grid md:grid-cols-3 md:gap-4">
+        {onboarding.map((o) => (
+          <li class="bg-white rounded-2xl p-6 flex flex-col">
+            <p class="font-display font-bold text-primary text-sm tracking-wide">{o.month}</p>
+            <p class="font-bold text-lg mt-1 mb-2">{o.title}</p>
+            <p class="text-sm leading-relaxed flex-1">{o.body}</p>
+            <p class="mt-4 rounded-lg bg-accent/40 px-3 py-2 text-xs leading-relaxed">
+              <span class="font-bold">終わったと言える状態：</span>{o.done}
+            </p>
+          </li>
+        ))}
+      </ol>
+
+      <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="bg-white rounded-2xl p-6 md:p-8">
+          <h3 class="font-bold text-lg text-primary mb-4">伴走の範囲</h3>
+          <dl class="divide-y divide-slate-100">
+            {bansoRange.map(([k, v]) => (
+              <div class="grid grid-cols-[7.5rem_1fr] gap-3 py-3 text-sm">
+                <dt class="font-bold">{k}</dt>
+                <dd class="leading-relaxed">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="mt-4 text-xs text-slate-500 leading-relaxed">
+            データがどこまでそろったかは、画面で見られます（例：「つながっている数字 7/10」）。プログラムの改修、範囲を超えるつなぎ込み、経営そのものの相談は、伴走の外です。最初の1か月で元のデータを見て、範囲に収まらないときは、その時点でご相談します。
+          </p>
+        </div>
+        <div class="space-y-8">
+          <div class="bg-white rounded-2xl p-6 md:p-8">
+            <h3 class="font-bold text-lg text-primary mb-4">お客様にお願いすること</h3>
+            <ul class="space-y-2 text-sm">
+              {customerTodo.map((t) => <li class="flex gap-2"><span class="text-primary">✓</span>{t}</li>)}
+            </ul>
+          </div>
+          <div class="bg-white rounded-2xl p-6 md:p-8">
+            <h3 class="font-bold text-lg text-primary mb-4">導入から解約まで</h3>
+            <dl class="divide-y divide-slate-100">
+              {lifecycle.map(([k, v]) => (
+                <div class="grid grid-cols-[6.5rem_1fr] gap-3 py-3 text-sm">
+                  <dt class="font-bold">{k}</dt>
+                  <dd class="leading-relaxed">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Safety -->
+  <section class="py-16 md:py-24 bg-white">
+    <div class="section-container">
+      <SectionLabel label="SECURITY" heading="データの守り方" />
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {safety.map((s) => (
+          <div class="bg-[#f7f7f5] rounded-2xl p-6">
+            <p class="font-bold text-primary mb-2">{s.title}</p>
+            <p class="text-sm leading-relaxed">{s.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Price -->
+  <section id="price" class="py-16 md:py-24 bg-[#f7f7f5] scroll-mt-4">
+    <div class="section-container">
+      <SectionLabel label="PRICE" heading="料金" />
+      <div class="mt-10 bg-white rounded-2xl border-2 border-dashed border-slate-300 p-10 md:p-14 text-center">
+        <p class="font-bold text-lg md:text-xl text-[#464646]">料金は準備中です（決まりしだい掲載します）</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subsidy -->
+  <section id="subsidy" class="py-16 md:py-24 bg-white scroll-mt-4">
+    <div class="section-container">
+      <SectionLabel label="SUBSIDY" heading="補助金について" />
+      <div class="mt-10 rounded-2xl bg-primary p-8 md:p-10">
+        <p class="text-white font-bold text-lg md:text-xl leading-relaxed">
+          デジタル化・AI導入補助金（旧IT導入補助金）の対象ツールとして登録を準備中です。
+        </p>
+        <p class="mt-3 text-white/80 text-sm leading-relaxed">
+          登録の状況は、このページでお知らせします。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-white pb-16 md:pb-24">
+    <div class="section-container">
+      <div class="bg-accent rounded-3xl py-16 md:py-20 px-6 md:px-8 text-center max-w-4xl mx-auto">
+        <p class="section-label mb-4">CONTACT</p>
+        <h2 class="font-bold text-2xl md:text-4xl text-[#464646] mb-4 leading-snug">先行導入のご相談を<br class="sm:hidden" />受け付けています</h2>
+        <p class="text-sm md:text-base mb-8 leading-relaxed">
+          使っているソフトの一覧をお聞かせください。つなげるかどうかを、その場でお伝えします。
+        </p>
+        <a href="/contact" class="btn-primary">CONTACTへ</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2em;
+    border-radius: 9999px;
+    border: 1px solid rgba(15, 118, 110, 0.35);
+    background: #e7f5f2;
+    color: #0f766e;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 0.3em 0.6em;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .ai-badge::before {
+    content: '✦';
+    font-size: 0.9em;
+  }
+</style>
