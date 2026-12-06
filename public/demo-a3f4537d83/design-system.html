@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIEROOT デザインシステム</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body class="ix">
+<div class="ix-wrap ds">
+  <header class="ix-head">
+    <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 34 20" aria-hidden="true"><path d="M3 15 C 10 15, 12 5, 19 5 S 27 10, 31 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="3" cy="15" r="2.6" fill="currentColor"/><circle cx="19" cy="5" r="2.6" fill="currentColor"/><circle cx="31" cy="10" r="3.4" fill="#fff" stroke="currentColor" stroke-width="2.4"/></svg><span class="logo-word">MIEROOT</span></a>
+    <span class="sm sub">デザインシステム</span>
+    <span class="spacer"></span>
+    <a class="btn btn-sm" href="index.html">目次へ</a>
+    <span class="disclaimer">画面はイメージです。数字はすべて架空です</span>
+  </header>
+
+  <section class="ds-sec">
+    <h1 class="ds-h1">落ち着いた藍と、路線図。</h1>
+    <p class="sub mt-2">名前の「ルート（道筋）」を、段階を駅でつなぐ線として描きます。目立たせるのはここだけ。ほかは静かにします。AI が書いたものは、すべて<b class="t-ai">点線</b>で囲みます（下書き＝まだ決まっていない）。</p>
+    <div class="card mt-4"><div class="card-b">
+      <ol class="route">
+        <li class="stop done"><span class="node"></span><span class="lbl">引き合い</span><span class="date">10/2</span></li>
+        <li class="stop done"><span class="node"></span><span class="lbl">見積</span><span class="date">10/16</span></li>
+        <li class="stop done"><span class="node"></span><span class="lbl">内示</span><span class="date">11/30</span></li>
+        <li class="stop now"><span class="flag">ここ ・ 10日目</span><span class="node"></span><span class="lbl">受注</span><span class="date">12/4</span></li>
+        <li class="stop"><span class="node"></span><span class="lbl">工事中</span></li>
+        <li class="stop"><span class="node"></span><span class="lbl">完工</span></li>
+        <li class="stop"><span class="node"></span><span class="lbl">請求</span></li>
+      </ol>
+    </div></div>
+    <p class="xs muted mt-2">済んだ駅＝塗り ／ いまの駅＝二重丸と札（止まった日数が知らせる日数を超えると札が黄土＝注意、2倍を超えると赤＝重大） ／ まだの駅＝白抜き</p>
+  </section>
+
+  <section class="ds-sec">
+    <h2 class="ds-h2">色</h2>
+    <div class="sw-grid">
+      <div class="swc"><i style="background:var(--c-brand)"></i><b>藍（会社の色）</b><span class="num">#1F3A5F</span><span>押せるもの・決まり・路線図</span></div>
+      <div class="swc"><i style="background:var(--c-brand-50)"></i><b>藍・薄</b><span class="num">#E9EEF5</span><span>選んでいるもの</span></div>
+      <div class="swc"><i style="background:var(--c-ink)"></i><b>墨</b><span class="num">#17232B</span><span>本文・見出し</span></div>
+      <div class="swc"><i style="background:var(--c-ink-3)"></i><b>墨3</b><span class="num">#5F6C74</span><span>時刻・注記</span></div>
+      <div class="swc"><i style="background:var(--c-bg)"></i><b>台紙</b><span class="num">#F1F4F3</span><span>画面の背景</span></div>
+      <div class="swc"><i style="background:var(--c-line)"></i><b>線</b><span class="num">#D9E0DF</span><span>枠・区切り</span></div>
+    </div>
+    <h3 class="ds-h3">意味の色（色だけにせず、印と言葉を必ず添える）</h3>
+    <div class="sem-grid">
+      <div class="sem" style="background:var(--c-danger-bg);border-color:var(--c-danger-line)"><span class="tag tag-danger"><i data-i="danger"></i>重大</span><b class="t-danger">危ない・重大</b><span class="num xs">#B42318</span></div>
+      <div class="sem" style="background:var(--c-warn-bg);border-color:var(--c-warn-line)"><span class="tag tag-warn"><i data-i="warn"></i>注意</span><b class="t-warn">注意</b><span class="num xs">#8F5300</span></div>
+      <div class="sem" style="background:var(--c-good-bg);border-color:var(--c-good-line)"><span class="tag tag-good"><i data-i="check"></i>順調</span><b class="t-good">順調</b><span class="num xs">#23704A</span></div>
+      <div class="sem dashed" style="background:var(--c-ai-bg);border-color:var(--c-ai-line)"><span class="tag tag-ai"><i data-i="ai"></i>AI の案</span><b class="t-ai">AI の提案・下書き</b><span class="num xs">#0C6B70 ＋点線</span></div>
+      <div class="sem" style="background:var(--c-voice-bg);border-color:var(--c-voice-line)"><span class="tag tag-voice"><i data-i="hand"></i>助けて</span><b class="t-voice">人が出した声</b><span class="num xs">#86357F</span></div>
+      <div class="sem" style="background:var(--c-brand-50);border-color:var(--c-brand-100)"><span class="tag tag-rule"><i data-i="rule"></i>決まり</span><b class="t-brand">決まりで拾った</b><span class="num xs">#1F3A5F</span></div>
+    </div>
+  </section>
+
+  <section class="ds-sec">
+    <h2 class="ds-h2">文字</h2>
+    <div class="grid">
+      <div class="c-4 card"><div class="card-b"><div class="xs muted">見出し ・ Zen Kaku Gothic New</div><div class="ds-type-h">今日決めること</div></div></div>
+      <div class="c-4 card"><div class="card-b"><div class="xs muted">本文 ・ BIZ UDPゴシック（読み違えにくい書体）</div><p class="mt-2">お客様からのメールに、3日だれも返していません。</p></div></div>
+      <div class="c-4 card"><div class="card-b"><div class="xs muted">数字 ・ Barlow（道路標識の書体）</div><div class="tile-v l"><span class="num">6,480</span><span class="unit">万円</span></div></div></div>
+    </div>
+    <table class="tbl mt-4 card">
+      <thead><tr><th>段</th><th>大きさ</th><th>使うところ</th><th>見本</th></tr></thead>
+      <tbody>
+        <tr><td>数字・特大</td><td class="num">64px</td><td>残り日数など1画面に1つだけ</td><td><span class="num" style="font-size:var(--fs-num-xl);font-weight:600">5</span></td></tr>
+        <tr><td>数字・大</td><td class="num">46px</td><td>主役の数字</td><td><span class="num" style="font-size:var(--fs-num-l);font-weight:600">1,620</span></td></tr>
+        <tr><td>数字・中</td><td class="num">34px</td><td>数字のタイル</td><td><span class="num" style="font-size:var(--fs-num-m);font-weight:600">56</span></td></tr>
+        <tr><td>数字・小</td><td class="num">28px</td><td>数字の帯・スマホの目標</td><td><span class="num" style="font-size:var(--fs-num-s);font-weight:600">24.1</span></td></tr>
+        <tr><td>画面の名前</td><td class="num">24px</td><td>上の帯</td><td><span style="font-family:var(--f-head);font-size:var(--fs-2xl);font-weight:700">案件</span></td></tr>
+        <tr><td>区画の見出し</td><td class="num">20px</td><td>区画</td><td><span style="font-family:var(--f-head);font-size:var(--fs-xl);font-weight:700">経緯</span></td></tr>
+        <tr><td>カードの見出し</td><td class="num">17px</td><td>カード</td><td><span style="font-family:var(--f-head);font-size:var(--fs-lg);font-weight:700">お金の見通し</span></td></tr>
+        <tr><td>本文</td><td class="num">15px</td><td>ふつうの文</td><td>着工まで7日です。</td></tr>
+        <tr><td>小</td><td class="num">14px</td><td>表・補足・短い本文（本文はこれより小さくしない）</td><td class="sm">会社の基準は22%以上</td></tr>
+        <tr><td>注記・札</td><td class="num">13px</td><td>時刻・出どころ・札（これより小さくしない）</td><td class="xs muted">8:30 時点</td></tr>
+      </tbody>
+    </table>
+    <p class="xs muted mt-2">比較評価のあと、文字を1段ずつ上げた（本文 14→15、小 13→14、注記・札 12→13、カードの見出し 16→17）。営業資料に縮めて貼っても読めるように。</p>
+  </section>
+
+  <section class="ds-sec">
+    <h2 class="ds-h2">余白・角丸・影</h2>
+    <div class="row wrap">
+      <div class="spc"><i style="width:var(--s-1)"></i>4</div><div class="spc"><i style="width:var(--s-2)"></i>8</div><div class="spc"><i style="width:var(--s-3)"></i>12</div><div class="spc"><i style="width:var(--s-4)"></i>16</div><div class="spc"><i style="width:var(--s-5)"></i>20</div><div class="spc"><i style="width:var(--s-6)"></i>24</div><div class="spc"><i style="width:var(--s-7)"></i>32</div><div class="spc"><i style="width:var(--s-8)"></i>40</div><div class="spc"><i style="width:var(--s-9)"></i>56</div>
+    </div>
+    <p class="xs muted mt-2">カードの中は 20、カードどうしは 16、区画どうしは 32。</p>
+    <div class="row wrap mt-4">
+      <div class="rad" style="border-radius:var(--r-s)">小 6<br><span class="xs muted">ボタン・札</span></div>
+      <div class="rad" style="border-radius:var(--r-m)">中 10<br><span class="xs muted">カード</span></div>
+      <div class="rad" style="border-radius:var(--r-l)">大 14<br><span class="xs muted">大きな面</span></div>
+      <div class="rad" style="box-shadow:var(--sh-1)">影 1<br><span class="xs muted">カード（ごく薄く）</span></div>
+      <div class="rad" style="box-shadow:var(--sh-2)">影 2<br><span class="xs muted">ポップアップだけ</span></div>
+    </div>
+  </section>
+
+  <section class="ds-sec">
+    <h2 class="ds-h2">印（アイコン）</h2>
+    <div class="ic-grid">
+      <span><i data-i="home" class="i-l"></i>ホーム</span><span><i data-i="folder" class="i-l"></i>案件</span><span><i data-i="bell" class="i-l"></i>知らせ</span><span><i data-i="minutes" class="i-l"></i>議事録</span><span><i data-i="mail" class="i-l"></i>メール</span><span><i data-i="plug" class="i-l"></i>つながり</span><span><i data-i="sliders" class="i-l"></i>設定</span><span><i data-i="search" class="i-l"></i>探す</span>
+      <span><i data-i="danger" class="i-l"></i>重大</span><span><i data-i="warn" class="i-l"></i>注意</span><span><i data-i="info" class="i-l"></i>参考</span><span><i data-i="check" class="i-l"></i>済み</span><span><i data-i="hand" class="i-l"></i>人の声</span><span><i data-i="ai" class="i-l"></i>AI</span><span><i data-i="rule" class="i-l"></i>決まり</span><span><i data-i="pause" class="i-l"></i>止まり</span>
+      <span><i data-i="phone" class="i-l"></i>電話</span><span><i data-i="chat" class="i-l"></i>LINE など</span><span><i data-i="note" class="i-l"></i>メモ</span><span><i data-i="file" class="i-l"></i>書類</span><span><i data-i="clock" class="i-l"></i>時刻</span><span><i data-i="cal" class="i-l"></i>日付</span><span><i data-i="flag" class="i-l"></i>未決</span><span><i data-i="yen" class="i-l"></i>お金</span>
+      <span><i data-i="user" class="i-l"></i>人</span><span><i data-i="users" class="i-l"></i>部・チーム</span><span><i data-i="store" class="i-l"></i>店</span><span><i data-i="building" class="i-l"></i>会社</span><span><i data-i="good" class="i-l"></i>役に立った</span><span><i data-i="x" class="i-l"></i>外れ</span><span><i data-i="lock" class="i-l"></i>見る人を限る</span><span><i data-i="upload" class="i-l"></i>取り込む</span>
+      <span><i data-i="mic" class="i-l"></i>録音</span><span><i data-i="stop" class="i-l"></i>録音を終える</span><span><i data-i="monitor" class="i-l"></i>オンライン会議の音</span><span><i data-i="shield" class="i-l"></i>同意</span><span><i data-i="book" class="i-l"></i>用語辞書</span><span><i data-i="swap" class="i-l"></i>置換</span><span><i data-i="history" class="i-l"></i>履歴</span><span><i data-i="undo" class="i-l"></i>元に戻す</span>
+      <span><i data-i="download" class="i-l"></i>書き出し</span><span><i data-i="copy" class="i-l"></i>写す</span><span><i data-i="trash" class="i-l"></i>消す</span><span><i data-i="send" class="i-l"></i>案件に送る</span><span><i data-i="play" class="i-l"></i>ここから再生</span><span><i data-i="more" class="i-l"></i>ほかの操作</span>
+    </div>
+  </section>
+
+  <section class="ds-sec">
+    <h2 class="ds-h2">部品</h2>
+    <div class="grid">
+      <div class="c-6 card"><div class="card-h"><h3 class="card-t">ボタン</h3><span class="card-meta">1つの区画に、主のボタンは1つまで</span></div><div class="card-b row wrap">
+        <button class="btn btn-primary">登録する</button><button class="btn">案件を開く</button><button class="btn btn-ghost">差し戻す</button><button class="btn btn-ai"><i data-i="ai"></i>AI に聞く</button><button class="btn btn-voice"><i data-i="hand"></i>助けて</button><button class="btn btn-sm">小さいボタン</button>
+      </div></div>
+      <div class="c-6 card"><div class="card-h"><h3 class="card-t">入力</h3></div><div class="card-b grid">
+        <label class="field c-6"><span class="label">案件の名前</span><input class="input" value="しらかば商事 本社移転"></label>
+        <label class="field c-6"><span class="label">担当</span><select class="select"><option>佐伯 亮</option></select></label>
+        <div class="c-12 row"><label class="toggle"><input type="checkbox" checked><span></span></label><span class="sm">この段階を使う</span><label class="check"><input type="checkbox" checked>選んだものだけ頼む</label></div>
+      </div></div>
+
+      <div class="c-6 card"><div class="card-h"><h3 class="card-t">タブ・切り替え</h3></div><div class="card-b">
+        <nav class="tabs"><a class="tab on" href="#">すべて <span class="cnt">24</span></a><a class="tab" href="#">メール <span class="cnt">11</span></a><a class="tab" href="#">議事録 <span class="cnt">4</span></a></nav>
+        <div class="seg mt-4"><span class="on">すべて</span><span>重大</span><span>注意</span><span>参考</span></div>
+      </div></div>
+      <div class="c-6 card"><div class="card-h"><h3 class="card-t">札・段階の札・小さな路線図</h3></div><div class="card-b stack-s">
+        <div class="row-s wrap"><span class="tag tag-danger"><i data-i="danger"></i>重大</span><span class="tag tag-warn"><i data-i="warn"></i>注意</span><span class="tag tag-muted"><i data-i="info"></i>参考</span><span class="tag tag-good"><i data-i="check"></i>順調</span><span class="tag tag-ai"><i data-i="ai"></i>AI</span><span class="tag tag-voice"><i data-i="hand"></i>人の声</span><span class="tag tag-rule"><i data-i="rule"></i>決まり</span><span class="tag tag-file"><i data-i="file"></i>ファイルで取り込み</span></div>
+        <div class="row wrap"><span class="stage"><span class="dot"></span>見積<span class="days">3日</span></span><span class="stage"><span class="dot"></span>内示<span class="days warn">9日</span></span><span class="stage"><span class="dot"></span>見積<span class="days danger">21日</span></span></div>
+        <div class="row wrap"><span class="mroute"><i class="d"></i><i class="d"></i><i class="n"></i><i></i><i></i><i></i><i></i></span><span class="mroute"><i class="d"></i><i class="n warn"></i><i></i><i></i><i></i><i></i><i></i></span><span class="mroute"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n danger"></i></span></div>
+        <p class="xs muted">止まっている＝黄土（注意）。知らせる日数の2倍を超えた・入金が大きく遅れた＝赤（重大）。赤は重大だけに使い、必ず ▲ を付ける（段階の札は部品が自動で付ける）。「ファイルで取り込み」は決めたやり方なので注意の色にしない</p>
+      </div></div>
+
+      <div class="c-12 card"><div class="card-h"><h3 class="card-t">案件の流れ（段階ごとの件数）</h3><span class="card-meta">止まりは黄土の「止まり ○」。重大を含む段階だけ赤で「（重大 ○）」と書く。0 は灰で「止まり 0」</span></div><div class="card-b pt-5">
+        <div class="flow">
+          <a href="#"><span class="st">14</span><span class="nm">引き合い</span><span class="stuck has"><i data-i="pause" class="i-s"></i>止まり 2</span></a>
+          <a href="#"><span class="st">11</span><span class="nm">見積</span><span class="stuck has"><i data-i="pause" class="i-s"></i>止まり 3</span></a>
+          <a href="#"><span class="st">4</span><span class="nm">内示</span><span class="stuck has"><i data-i="pause" class="i-s"></i>止まり 1</span></a>
+          <a href="#"><span class="st">6</span><span class="nm">受注</span><span class="stuck none">止まり 0</span></a>
+          <a href="#"><span class="st">9</span><span class="nm">工事中</span><span class="stuck has"><i data-i="pause" class="i-s"></i>遅れ 1</span></a>
+          <a href="#"><span class="st">5</span><span class="nm">完工</span><span class="stuck has"><i data-i="pause" class="i-s"></i>止まり 1</span></a>
+          <a href="#"><span class="st">7</span><span class="nm">請求</span><span class="stuck danger"><i data-i="danger" class="i-s"></i>入金遅れ 2（重大 1）</span></a>
+        </div>
+      </div></div>
+
+      <div class="c-12 card"><div class="card-h"><h3 class="card-t">数字の帯（案件詳細の段階の下）</h3><span class="card-meta">色を付けた帯には「注意」「重大」の札が自動で付く。色だけにしない</span></div>
+        <div class="facts">
+          <div class="fact warn"><span class="k"><i data-i="cal" class="i-s"></i>着工まで</span><span class="v"><span class="num">7</span>日<small>12/21（月）</small></span></div>
+          <div class="fact danger"><span class="k"><i data-i="mail" class="i-s"></i>返していないメール</span><span class="v"><span class="num">1</span>通<small>届いてから3日</small></span></div>
+          <div class="fact"><span class="k"><i data-i="target" class="i-s"></i>粗利率（見込み）</span><span class="v"><span class="num">24.1</span>%<small>基準 22% 以上</small></span></div>
+        </div>
+      </div>
+
+      <div class="c-12"><div class="xs b sub mb-2">数字のタイル（ふつう ／ 0 ／ まだ取れていない）</div>
+        <div class="grid">
+          <div class="tile c-4"><div class="tile-l"><i data-i="yen"></i>12月の売上 着地見込み</div><div class="tile-v"><span class="num">6,480</span><span class="unit">万円</span></div><div class="tile-cmp">目標 7,000万円の 93%</div><span class="delta up good"><i data-i="up" class="i-s"></i>先月より 4.2% 多い</span></div>
+          <div class="tile c-4"><div class="tile-l"><i data-i="hand"></i>今日の「助けて」</div><div class="tile-v"><span class="num">0</span><span class="unit">件</span></div><div class="tile-cmp">0 は「0 件」と書く</div><span class="delta flat">先週と同じ</span></div>
+          <div class="tile na c-4"><div class="tile-l"><i data-i="clock"></i>人件費（案件ごと）</div><div class="tile-v"><span class="num">—</span></div><div class="tile-cmp">まだ取れていません（給与がつながると出ます）</div><a class="xs b" href="screens/09_data-connections.html">つながりの画面へ</a></div>
+        </div>
+      </div>
+
+      <div class="c-7 card"><div class="card-h"><h3 class="card-t">知らせ</h3><span class="card-meta">重さの帯・出どころの札・もとになった記録。下の行は左＝記録、右＝人の声なら返事、決まりと AI なら感想（役に立った／外れ）。注記は札の並びに置く</span></div><div class="card-b flush">
+        <div class="alert sev-danger ai-made"><div class="alert-h"><span class="tag tag-danger"><i data-i="danger"></i>重大</span><span class="tag tag-ai"><i data-i="ai"></i>AI</span><span class="when">今朝 6:10</span></div><div class="alert-t">間仕切り追加のメールに、3日だれも返していません</div><div class="alert-row"><div class="evid">もとになった記録：<a class="ev" href="#"><i data-i="mail"></i>メール 12/11 17:52</a></div><div class="alert-f"><button class="fb"><i data-i="good" class="i-s"></i>役に立った</button><button class="fb"><i data-i="x" class="i-s"></i>外れ</button></div></div></div>
+        <div class="alert sev-warn"><div class="alert-h"><span class="tag tag-warn"><i data-i="warn"></i>注意</span><span class="tag tag-voice"><i data-i="hand"></i>人の声</span><span class="note">石田部長がまだ見ていません</span><span class="when">今朝 7:48</span></div><div class="alert-t">東 さくらさんが「助けて」：見積の単価が分からない</div><div class="alert-row"><div class="evid">もとになった記録：<a class="ev" href="#"><i data-i="chat"></i>LINE 12/14 7:48</a></div><div class="alert-f"><span class="reply-st wait"><i data-i="clock" class="i-s"></i>返事：まだ</span><button class="btn btn-sm">返事を書く</button></div></div></div>
+        <div class="alert sev-info"><div class="alert-h"><span class="tag tag-muted"><i data-i="info"></i>参考</span><span class="tag tag-rule"><i data-i="rule"></i>決まり</span><span class="when">今朝 6:00</span></div><div class="alert-t">12/25 にお金がいちばん少なくなります（2,680万円）</div><div class="alert-row"><div class="evid">もとになった記録：<a class="ev" href="#"><i data-i="yen"></i>会計と請求書の予定</a></div><div class="alert-f"><button class="fb"><i data-i="good" class="i-s"></i>役に立った</button><button class="fb"><i data-i="x" class="i-s"></i>外れ</button></div></div></div>
+      </div></div>
+      <div class="c-5 stack">
+        <div class="card"><div class="card-h"><h3 class="card-t">AI の下書き</h3></div><div class="card-b">
+          <div class="ai-box"><div class="ai-box-h"><i data-i="ai"></i>AI の案（下書き）</div><p class="sm">照明器具を同じ性能の別メーカー品に変えると、粗利率は 19.6% まで上がります。それでも基準の 22% には届きません。</p></div>
+          <p class="xs muted mt-2">決めるボタンは、枠の外に人の操作として置く</p>
+        </div></div>
+        <div class="card"><div class="card-h"><h3 class="card-t">人の印・進みの棒</h3></div><div class="card-b stack-s">
+          <div class="row-s"><span class="av">佐</span><span class="av ext">森</span><span class="av ai"><i data-i="ai" class="i-s"></i></span><span class="av s">野</span><span class="xs muted">社内＝藍、社外＝灰、AI＝点線。顔写真は使わない</span></div>
+          <div class="meter mt-4"><span style="width:62%"></span><i class="mark" style="left:45%" data-label="今日"></i></div>
+          <div class="meter warn mt-3"><span style="width:43%"></span></div>
+        </div></div>
+      </div>
+
+      <div class="c-7 card"><div class="card-h"><h3 class="card-t">表</h3><span class="card-meta">数字は右寄せ。押せる名前は太字</span></div><div class="card-b flush">
+        <table class="tbl"><thead><tr><th>案件</th><th>段階</th><th class="r">金額（税抜）</th></tr></thead><tbody>
+          <tr><td><a class="name" href="screens/05_case-detail.html">しらかば商事 本社移転</a></td><td><span class="stage"><span class="dot"></span>受注<span class="days">10日</span></span></td><td class="r"><span class="num">2,860</span><span class="xs sub">万円</span></td></tr>
+          <tr><td><a class="name" href="#">さくら坂歯科 新規開業</a></td><td><span class="stage"><span class="dot"></span>見積<span class="days warn">12日</span></span></td><td class="r"><span class="num">2,380</span><span class="xs sub">万円</span></td></tr>
+        </tbody></table>
+      </div></div>
+      <div class="c-5 card"><div class="card-h"><h3 class="card-t">空の状態</h3></div><div class="card-b">
+        <div class="empty"><i data-i="hand"></i><b>今日の「助けて」はありません</b><span>出たときは、ここと LINE に届きます。</span><button class="btn btn-sm">知らせの受け取り方を見る</button></div>
+      </div></div>
+
+      <div class="c-7 card"><div class="card-h"><h3 class="card-t">経緯（縦の路線）</h3><span class="card-meta">記録の種類ごとに印の色を変える</span></div><div class="card-b tight">
+        <div class="tl">
+          <div class="tl-item"><span class="tl-ic mail"><i data-i="mail"></i></span><div><div class="tl-head"><span class="kind">メールを受け取った</span>17:52 ・ 森下様 → 佐伯</div><div class="tl-title">会議室Bの件（ご相談）</div></div></div>
+          <div class="tl-item"><span class="tl-ic mtg"><i data-i="minutes"></i></span><div><div class="tl-head"><span class="kind">議事録</span>14:00〜14:45</div><div class="tl-title">第3回 定例の打ち合わせ</div></div></div>
+          <div class="tl-item"><span class="tl-ic tel"><i data-i="phone"></i></span><div><div class="tl-head"><span class="kind">電話</span>11:05 ・ 8分</div><div class="tl-title">床材はA案とB案で相談中</div></div></div>
+          <div class="tl-item"><span class="tl-ic line"><i data-i="chat"></i></span><div><div class="tl-head"><span class="kind">LINE で届いた</span>16:20</div><div class="tl-title">搬入はエレベーター1基だけ</div></div></div>
+        </div>
+      </div></div>
+      <div class="c-5 card"><div class="card-h"><h3 class="card-t">まだ決まっていないこと（縦のリスト）</h3></div><div class="card-b tight">
+        <p class="xs muted mb-3">狭い列で使う形。左に期限、右に中身・決める人・追う人・状態・もとになった記録</p>
+        <ul class="pend">
+          <li><span class="due danger m-due">12/15<br><small>明日</small></span><div>
+            <div class="pend-t">会議室Bの間仕切りを追加するか</div>
+            <div class="pend-who"><span>決める人 <span class="who"><span class="av s ext">森</span>森下様</span></span><span>社内で追う人 <span class="who"><span class="av s">佐</span>佐伯</span></span></div>
+            <div class="pend-f"><span class="tag tag-danger"><i data-i="danger"></i>こちらの返事待ち 3日</span><a class="ev" href="#"><i data-i="mail"></i>メール 12/11</a></div>
+          </div></li>
+          <li><span class="due warn m-due">12/16<br><small>あと2日</small></span><div>
+            <div class="pend-t">床タイルカーペットの品番</div>
+            <div class="pend-who"><span>決める人 <span class="who"><span class="av s ext">松</span>松岡様</span></span><span>社内で追う人 <span class="who"><span class="av s">佐</span>佐伯</span></span></div>
+            <div class="pend-f"><span class="tag tag-warn"><i data-i="warn"></i>先方で相談中</span><a class="ev" href="#"><i data-i="minutes"></i>議事録 12/11</a></div>
+          </div></li>
+        </ul>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="ds-sec" id="after-eval">
+    <h2 class="ds-h2">比較評価のあとに足した部品（2026-12-06）</h2>
+    <p class="sm sub mb-3"><b>点線は AI の下書きだけ。</b>ファイル取り込みの札・案件を足す札・空の状態・ファイルを置く場所・メールの候補は実線にした（グラフの「これから（見込み）」の線だけは、グラフの決まりとして点線のまま）。</p>
+    <div class="grid">
+      <div class="c-12 card"><div class="card-h"><h3 class="card-t">データの時点の帯</h3><span class="card-meta">古いかもしれない数字を、使う画面の上で先に言う。社長のホーム・案件一覧は帯、案件詳細は見出しの右に1行</span></div><div class="card-b stack-s">
+        <div class="asof"><span class="old"><i data-i="file" class="i-s"></i>工事の予定は前回分</span>ANDPAD の工程は 12/9（水）9:10 に取り込んだ分です。次は 12/16（水）<span class="sep">｜</span>会計 今日 6:00 ・ メール 8:28<a href="screens/09_data-connections.html">つながりを見る <i data-i="right" class="i-s"></i></a></div>
+        <div class="row-s"><span class="asof-tag"><i data-i="file" class="i-s"></i>工事の予定は前回分（ANDPAD 12/9 9:10）</span><span class="xs muted">← 狭い所用（<code>.asof-tag</code>）</span></div>
+      </div></div>
+
+      <div class="c-7 card"><div class="card-h"><h3 class="card-t">今日決めること（2件に絞る）</h3><span class="card-meta">期限 → 結論 → AI の案 → 記録 → ボタン</span></div><div class="card-b">
+        <div class="decide">
+          <div class="no">1</div>
+          <div class="stack-s">
+            <div class="row-s wrap"><span class="due-l"><i data-i="clock" class="i-s"></i>今日 17:00 まで</span><span class="tag tag-danger"><i data-i="danger"></i>重大</span><span class="tag tag-rule"><i data-i="rule"></i>決まりで拾いました</span></div>
+            <h3>見積 1,240万円を、粗利率 <span class="t-danger">14.8%</span> のまま出してよいか</h3>
+            <div class="ai-line"><b><i data-i="ai" class="i-s"></i>AI の案</b><span>照明を別メーカー品にすると 19.6%。<b>それでも基準の 22% には届きません。</b></span></div>
+            <div class="evid">もとになった記録：<a class="ev" href="#"><i data-i="file"></i>見積書 第2版（12/13）</a></div>
+          </div>
+          <div class="acts"><button class="btn btn-primary btn-sm">AI の案で直すよう頼む</button><button class="btn btn-sm">このまま承認する</button></div>
+        </div>
+        <div class="decide-more"><i data-i="info" class="i-s"></i>外した件は、行き先を1行で書く<span class="spacer"></span><a class="b" href="#">知らせで見る</a></div>
+      </div></div>
+
+      <div class="c-5 card"><div class="card-h"><h3 class="card-t">やることの出どころ</h3><span class="card-meta">案件詳細でも議事録と同じ札</span></div><div class="card-b tight">
+        <div class="todo"><span class="box"></span><div class="tx"><div class="sm b">床材A・Bの見本を送る</div><div class="xs muted">佐伯 ・ 12/15 まで</div></div><span class="tag tag-line src-t"><i data-i="minutes"></i>議事録から 12/11</span></div>
+        <div class="todo"><span class="box"></span><div class="tx"><div class="sm b">間仕切りの返事</div><div class="xs muted">佐伯 ・ 今日まで</div></div><span class="tag tag-line src-t"><i data-i="note"></i>手で追加 ・ 佐伯 12/14</span></div>
+        <p class="xs muted mt-2">要約を作り直しても、手で足したものは消えない。</p>
+      </div></div>
+
+      <div class="c-12 card"><div class="card-h"><h3 class="card-t">AI の利用の帯</h3><span class="card-meta">知らせの画面の上。上限で止まるのは AI の知らせだけ、と書く</span></div><div class="card-b">
+        <div class="usage">
+          <div class="row-s"><i data-i="ai" class="t-ai"></i><b>AI の利用</b><span>今月 <span class="num b">1,840</span> 回 ／ 上限 <span class="num">3,000</span> 回</span></div>
+          <div class="meter thin"><span style="width:61%"></span></div>
+          <div class="xs sub">上限に届くと止まるのは AI の知らせだけです。決まりと人の声の知らせは出続けます。</div>
+        </div>
+      </div></div>
+
+      <div class="c-6 card"><div class="card-h"><h3 class="card-t">返事と感想を分ける</h3><span class="card-meta">人の声には「返事」、決まりと AI には「感想」</span></div><div class="card-b flush">
+        <div class="alert sev-warn">
+          <div class="alert-h"><span class="tag tag-warn"><i data-i="warn"></i>注意</span><span class="tag tag-voice"><i data-i="hand"></i>人の声</span><span class="when">今朝 7:48</span></div>
+          <div class="alert-t">東 さくらさん：電気工事の単価が分からない</div>
+          <div class="alert-row"><div class="evid">もと：<a class="ev" href="#"><i data-i="chat"></i>LINE 7:48</a></div><div class="alert-f"><span class="reply-st wait"><i data-i="clock" class="i-s"></i>返事：まだ</span><button class="btn btn-sm">返事を書く</button></div></div>
+        </div>
+        <div class="alert sev-warn ai-made">
+          <div class="alert-h"><span class="tag tag-warn"><i data-i="warn"></i>注意</span><span class="tag tag-ai"><i data-i="ai"></i>AI</span><span class="when">昨日 18:40</span></div>
+          <div class="alert-t">港南ベーカリー：工程表より3日遅れ</div>
+          <div class="alert-row"><div class="evid">もと：<a class="ev" href="#"><i data-i="file"></i>工程表 12/9</a></div><div class="alert-f"><button class="fb"><i data-i="good" class="i-s"></i>役に立った</button><button class="fb"><i data-i="x" class="i-s"></i>外れ</button></div></div>
+        </div>
+      </div></div>
+
+      <div class="c-6 card"><div class="card-h"><h3 class="card-t">負担の見方の添え書き</h3><span class="card-meta">「辞める前のサイン」とは書かない</span></div><div class="card-b stack-s">
+        <div class="row-s"><span class="tag tag-warn"><i data-i="clock"></i>負担が増えている</span><span class="xs muted">部長と社長だけに見える</span></div>
+        <div class="care-note"><i data-i="info" class="i-s"></i><span>退職の意思は分かりません。抱え込む前の声かけに使います。</span></div>
+        <div class="row-s mt-2"><span class="state-sw"><a class="prep" href="#">録音の前</a><a class="rec" href="#">録音中</a></span><span class="xs muted">画面の状態の切り替え（URL の <code>#rec</code> と同じ）</span></div>
+      </div></div>
+
+      <div class="c-12 card"><div class="card-h"><h3 class="card-t">数字10項目のそろい具合の升目</h3><span class="card-meta">ソフトの本数ではなく、どの数字がそろったか。最新＝緑の線 ✓／一部古い＝黄土 ！／前回分＝藍の斜線／まだ＝灰「—」（0 とは分ける）</span></div><div class="card-b">
+        <div class="cover">
+          <div class="ok"><span class="nm">売上</span><span class="fr">マネーフォワード 会計</span><span class="st"><i data-i="check" class="i-s"></i>最新 ・ 今日 6:00</span></div>
+          <div class="need"><span class="nm">現場の声・社内の連絡</span><span class="fr">LINE ・ Slack</span><span class="st"><i data-i="warn" class="i-s"></i>一部古い</span></div>
+          <div class="old"><span class="nm">工程・現場の進み</span><span class="fr">ANDPAD（ファイル）</span><span class="st"><i data-i="file" class="i-s"></i>前回分 ・ 12/9</span></div>
+          <div class="no"><span class="nm">人件費</span><span class="fr">マネーフォワード 給与</span><span class="st">— まだ</span></div>
+          <div class="no"><span class="nm">原価の実績</span><span class="fr">仕入先の請求書（紙）</span><span class="st">— まだ</span></div>
+        </div>
+      </div></div>
+
+      <div class="c-6 card"><div class="card-h"><h3 class="card-t">依頼の入口</h3><span class="card-meta">つなぎ込みは当社が設定。お客様の画面に「つなぐ」「許可し直す」は置かない</span></div><div class="card-b stack-s">
+        <p class="sm">つなぎ込みの設定は、<b>WAKU BUILD が行います</b>。この画面では、つながっている状態だけ見られます。</p>
+        <div class="req"><span class="tag tag-warn"><i data-i="warn"></i>対応中</span><div><b class="sm">Slack の許可の更新</b><p class="xs sub">12/13 受付。Slack の管理者の方に、許可の手順を送りました（押すのは1回だけ）。</p></div></div>
+        <div class="row-s"><button class="btn btn-primary btn-sm"><i data-i="chat"></i>WAKU BUILD に依頼する</button><span class="xs muted">表の中は「WAKU BUILD が対応中」と書く</span></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="ds-sec">
+    <h2 class="ds-h2">議事録の部品（meeting-revolution に合わせて足した）</h2>
+    <p class="sm sub mb-3">議事録の機能と画面の要素は、当社の議事録アプリ meeting-revolution に合わせ、見た目だけこのデザインシステムに合わせる。使っている画面：<a href="screens/07_minutes.html">07 詳細</a> ・ <a href="screens/12_minutes-list.html">12 一覧</a> ・ <a href="screens/13_minutes-record.html">13 録音する</a></p>
+    <div class="grid">
+      <div class="c-12 card"><div class="card-h"><h3 class="card-t">議事録の状態の札</h3><span class="card-meta">録音中だけ藍の塗り。処理中は灰、確認待ちは AI の点線、完了は緑、エラーは赤と▲、手つかずは黄土</span></div><div class="card-b row-s wrap">
+        <span class="tag tag-rec">録音中</span><span class="tag tag-muted"><i data-i="clock"></i>文字起こし中</span><span class="tag tag-line">文字起こし済み</span><span class="tag tag-muted"><i data-i="clock"></i>要約中</span><span class="tag tag-ai"><i data-i="ai"></i>要約の確認待ち</span><span class="tag tag-good"><i data-i="check"></i>完了</span><span class="tag tag-danger"><i data-i="danger"></i>エラー</span><span class="tag tag-warn"><i data-i="warn"></i>やること 2件 手つかず</span>
+        <span class="spacer"></span><a class="tag tag-case" href="#"><i data-i="folder"></i>ひも付いた案件</a><a class="tag tag-add" href="#"><i data-i="plus"></i>案件を足す</a>
+      </div></div>
+
+      <div class="c-6 card"><div class="card-h"><h3 class="card-t">文字起こしの行</h3><span class="card-meta">時刻・話者（A〜）・本文・ここから再生</span></div><div class="card-b">
+        <div class="dict"><i data-i="book" class="i-s"></i>用語辞書の <b class="num">42</b>語が効いています</div>
+        <div class="ts full mt-3">
+          <div class="ts-line hl"><span class="ts-time num">06:20</span><div><span class="spk ext"><b>B</b>小池様</span>養生は壁3面と床でお願いします。<span class="ts-ref">決定事項 1</span></div><button class="ts-play" title="ここから再生"><i data-i="play"></i></button></div>
+          <div class="ts-line"><span class="ts-time num">07:02</span><div><span class="spk"><b>A</b>野村</span>申請書は16日までにお出しします。</div><button class="ts-play" title="ここから再生"><i data-i="play"></i></button></div>
+          <div class="ts-line edited"><span class="ts-time num">14:05</span><div><span class="spk ext"><b>C</b>山内様</span>配線も要りますね。<span class="ts-edit"><i data-i="edit" class="i-s"></i>直した（未保存）</span></div><button class="ts-play" title="ここから再生"><i data-i="play"></i></button></div>
+        </div>
+        <p class="xs muted mt-2">社内は藍の印、社外は灰の印（人の印と同じ決まり）。再生中の行は藍の背景。直して保存していない行は左に黄土の線。</p>
+      </div></div>
+
+      <div class="c-6 card"><div class="card-h"><h3 class="card-t">要約の見出しと、議題ごとの要点</h3><span class="card-meta">見出しの名前は変えない</span></div><div class="card-b">
+        <div class="ai-check"><i data-i="ai" class="t-ai"></i><span><b>AI の点検で 2件の指摘を反映しました</b></span></div>
+        <div class="agenda">
+          <div class="agenda-t"><span class="n">1</span>エレベーターの養生と、搬入できる時間</div>
+          <dl><dt>現状</dt><dd>エレベーターは1基だけ</dd><dt>検討内容</dt><dd>養生の範囲、土曜に搬入できるか</dd><dt class="decided">結論と決定</dt><dd>養生は壁3面と床</dd><dt>今後のアクションと保留</dt><dd>野村が申請書を出す</dd></dl>
+        </div>
+        <p class="xs muted mt-2">見出し：会議の概要／議題ごとの要点（現状・検討内容・結論と決定・今後のアクションと保留）／決定事項／未決事項・宿題／話者ごとの主張／アクションアイテム。「結論と決定」の行だけ緑の背景。</p>
+      </div></div>
+
+      <div class="c-6 card"><div class="card-h"><h3 class="card-t">AI で要約を修正</h3><span class="card-meta">指示 → 修正案 → 差分 → 適用。元に戻せる</span></div><div class="card-b">
+        <div class="ai-box plain">
+          <ol class="steps"><li class="done"><span class="n">1</span>指示</li><li class="done"><span class="n">2</span>修正案</li><li class="on"><span class="n">3</span>差分を見る</li><li><span class="n">4</span>適用</li></ol>
+          <div class="diff mt-2">搬入は平日 9:00〜17:00。<del>土曜はできない。</del><ins>土曜は立ち会いがあればできる。</ins></div>
+        </div>
+        <p class="xs muted mt-2">足す文字は AI の色（青緑・点線の下線）、消す文字は灰の取り消し線。赤と緑は使わない（重大・順調と混ざるため）。</p>
+      </div></div>
+
+      <div class="c-6 card"><div class="card-h"><h3 class="card-t">やること（出どころの印）</h3><span class="card-meta">総入れ替えはしない</span></div><div class="card-b">
+        <div class="mtask"><div class="mtask-h"><div class="mtask-t">管理会社へ養生の申請書を出す</div><span class="tag tag-line"><i data-i="minutes"></i>議事録から 07:02</span></div><div class="mtask-f"><label>担当<select class="select s"><option>野村</option></select></label><label>期日<input class="input s w-date" value="12/16"></label></div></div>
+        <div class="mtask"><div class="mtask-h"><div class="mtask-t">養生材を手配する</div><span class="tag tag-line"><i data-i="user"></i>手で追加 ・ 野村 8:40</span></div></div>
+      </div></div>
+
+      <div class="c-6 card"><div class="card-h"><h3 class="card-t">録音の同意の確認</h3><span class="card-meta">MIEROOT で足した。全部付くまで録音を始められない</span></div><div class="card-b">
+        <div class="consent" data-gate-src="ds-consent">
+          <label><input type="checkbox" checked><span>参加者全員に「録音します」と伝え、了承をもらった</span></label>
+          <label><input type="checkbox"><span>社外の AI のサービスへ送ることを伝えた</span></label>
+        </div>
+        <button class="btn btn-primary w-full mt-3" data-gate="ds-consent"><i data-i="mic"></i>録音を始める</button>
+        <p class="xs t-warn mt-2" data-gate-left="ds-consent"></p>
+      </div></div>
+
+      <div class="c-6 card"><div class="card-h"><h3 class="card-t">録音中の表示</h3><span class="card-meta">経過時間・音量・行数だけ。本文は終わってから</span></div><div class="card-b">
+        <div class="row"><span class="rec-time">23:41</span><span class="spacer"></span><span class="tag tag-rec">録音中</span></div>
+        <div class="level mt-3"><i style="height:30%"></i><i style="height:60%"></i><i style="height:80%"></i><i style="height:50%"></i><i style="height:70%"></i><i class="off" style="height:20%"></i><i class="off" style="height:12%"></i><i class="off" style="height:8%"></i></div>
+      </div></div>
+
+      <div class="c-12 card"><div class="card-h"><h3 class="card-t">下の帯（議事録の詳細）</h3><span class="card-meta">画面の下に貼りつく。未保存の数・破棄・保存・承認して完了（主のボタンは1つ）</span></div><div class="card-b flush">
+        <div class="mbar static"><span class="unsaved">未保存の変更 3か所</span><span class="spacer"></span><button class="btn btn-ghost">変更を破棄</button><button class="btn">すべて保存</button><button class="btn btn-primary"><i data-i="check"></i>承認して完了</button></div>
+      </div></div>
+    </div>
+  </section>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

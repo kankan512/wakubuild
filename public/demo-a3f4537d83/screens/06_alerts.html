@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知らせの一覧｜MIEROOT</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body data-page="alerts" data-root="../" data-user="大森 正樹|社長">
+<div class="shell">
+<aside class="side" id="side"></aside>
+<main class="main">
+  <header class="topbar">
+    <div class="top-title">
+      <h1>重大な知らせ 3件から見てください</h1>
+      <div class="top-sub">今日 14件 ・ 毎朝 6:00 と、記録が届いたときに出ます ・ 8:30 時点</div>
+    </div>
+    <div class="top-right">
+      <div class="search"><i data-i="search"></i>知らせを探す</div>
+      <span class="disclaimer">画面はイメージです。数字はすべて架空です</span>
+    </div>
+  </header>
+
+  <div class="page">
+    <!-- AI の利用の帯（比較評価のあと。上限で AI の知らせが止まることを先に伝える） -->
+    <div class="usage">
+      <div class="row-s"><i data-i="ai" class="t-ai"></i><b>AI の利用</b><span>今月 <span class="num b">1,840</span> 回 ／ 上限 <span class="num">3,000</span> 回</span></div>
+      <div class="meter thin"><span style="width:61%"></span></div>
+      <div class="xs sub">このままなら月末は 2,600回ほど。上限に届くと止まるのは AI の知らせだけです。決まりと人の声の知らせは出続け、重大は必ず出します。</div>
+    </div>
+
+    <!-- 出どころの3つ -->
+    <div class="grid stretch">
+      <a class="card src-card c-4" href="#">
+        <div class="card-b compact">
+          <div class="row-s"><span class="tag tag-rule"><i data-i="rule"></i>決まりで拾った</span><span class="spacer"></span><span class="num num-m">7</span><span class="xs sub">件</span></div>
+          <p class="xs sub mt-2">日付や金額を、会社で決めた決まりと比べて拾います。初日から出ます。AI は使いません。</p>
+        </div>
+      </a>
+      <a class="card src-card c-4" href="#">
+        <div class="card-b compact">
+          <div class="row-s"><span class="tag tag-voice"><i data-i="hand"></i>人が出した</span><span class="spacer"></span><span class="num num-m">3</span><span class="xs sub">件</span></div>
+          <p class="xs sub mt-2">社員が LINE や画面から「助けて」「詰まり中」を出したもの。本人の声がいちばん早い知らせです。</p>
+        </div>
+      </a>
+      <a class="card src-card c-4" href="#">
+        <div class="card-b compact">
+          <div class="row-s"><span class="tag tag-ai"><i data-i="ai"></i>AI が記録から拾った</span><span class="spacer"></span><span class="num num-m">4</span><span class="xs sub">件</span></div>
+          <p class="xs sub mt-2">メール・議事録・日報を AI が読んで拾った下書きです。外れることがあります。外れたら「感想」で教えてください。</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="row wrap">
+      <div class="seg"><span class="on">すべて 14</span><span>重大 3</span><span>注意 7</span><span>参考 4</span></div>
+      <div class="seg"><span class="on">全社</span><span>東京</span><span>大阪</span></div>
+      <span class="spacer"></span>
+      <span class="xs muted"><i data-i="info" class="i-s"></i> 人の声には「返事」、決まりと AI の知らせには「感想（役に立った／外れ）」を付けます</span>
+    </div>
+
+    <div class="grid">
+      <section class="card c-7">
+        <div class="card-b flush">
+          <div class="grp-h list-h"><i data-i="danger" class="i-s t-danger"></i> 重大 ・ 3件</div>
+          <div class="alert sev-danger">
+            <div class="alert-h"><span class="tag tag-danger"><i data-i="danger"></i>重大</span><span class="tag tag-rule"><i data-i="rule"></i>決まり</span><span class="xs muted">粗利の基準を下回る見積</span><span class="note">社長の承認待ち</span><span class="when">今朝 6:00</span></div>
+            <div class="alert-t"><a href="04_case-list.html">青葉台こどもクリニック：粗利率 14.8% の見積が、今日出されようとしています（基準 22%）</a></div>
+            <div class="alert-row"><div class="evid">もとになった記録：<a class="ev" href="#"><i data-i="file"></i>見積書 第2版 12/13</a></div><div class="alert-f"><button class="fb"><i data-i="good" class="i-s"></i>役に立った</button><button class="fb"><i data-i="x" class="i-s"></i>外れ</button></div></div>
+          </div>
+          <div class="alert sev-danger ai-made is-sel">
+            <div class="alert-h"><span class="tag tag-danger"><i data-i="danger"></i>重大</span><span class="tag tag-ai"><i data-i="ai"></i>AI</span><span class="xs muted">返していないメール</span><span class="note on">右に中身を表示中</span><span class="when">今朝 6:10</span></div>
+            <div class="alert-t"><a href="05_case-detail.html">しらかば商事：間仕切り追加のメールに、3日だれも返していません</a></div>
+            <div class="alert-row"><div class="evid">もとになった記録：<a class="ev" href="05_case-detail.html"><i data-i="mail"></i>メール 12/11 17:52</a><a class="ev" href="12_minutes-list.html#m1211"><i data-i="minutes"></i>議事録 12/11</a></div><div class="alert-f"><button class="fb"><i data-i="good" class="i-s"></i>役に立った</button><button class="fb"><i data-i="x" class="i-s"></i>外れ</button></div></div>
+          </div>
+          <div class="alert sev-danger">
+            <div class="alert-h"><span class="tag tag-danger"><i data-i="danger"></i>重大</span><span class="tag tag-rule"><i data-i="rule"></i>決まり</span><span class="xs muted">入金の遅れ</span><span class="when">今朝 6:00</span></div>
+            <div class="alert-t"><a href="04_case-list.html">なにわ食品 工場事務所：入金 240万円が、期日から21日遅れています</a></div>
+            <div class="alert-row"><div class="evid">もとになった記録：<a class="ev" href="#"><i data-i="yen"></i>会計：入金の記録</a><a class="ev" href="#"><i data-i="file"></i>請求書 11/22</a></div><div class="alert-f"><button class="fb on"><i data-i="good" class="i-s"></i>役に立った</button><button class="fb"><i data-i="x" class="i-s"></i>外れ</button></div></div>
+          </div>
+
+          <div class="grp-h list-h"><i data-i="warn" class="i-s t-warn"></i> 注意 ・ 7件</div>
+          <div class="alert sev-warn">
+            <div class="alert-h"><span class="tag tag-warn"><i data-i="warn"></i>注意</span><span class="tag tag-voice"><i data-i="hand"></i>人の声</span><span class="xs muted">助けて</span><span class="note">石田部長がまだ見ていません</span><span class="when">今朝 7:48</span></div>
+            <div class="alert-t"><a href="02_manager-home.html">東 さくらさん：さくら坂歯科の見積で、医療機器の電気工事の単価が分からない</a></div>
+            <div class="alert-row"><div class="evid">もとになった記録：<a class="ev" href="#"><i data-i="chat"></i>LINE 12/14 7:48</a></div><div class="alert-f"><span class="reply-st wait"><i data-i="clock" class="i-s"></i>返事：まだ</span><a class="btn btn-sm" href="02_manager-home.html">返事を書く</a></div></div>
+          </div>
+          <div class="alert sev-warn">
+            <div class="alert-h"><span class="tag tag-warn"><i data-i="warn"></i>注意</span><span class="tag tag-rule"><i data-i="rule"></i>決まり</span><span class="xs muted">期限が近いのに未決</span><span class="when">今朝 6:00</span></div>
+            <div class="alert-t"><a href="05_case-detail.html">しらかば商事：着工まで7日。床材の品番が決まっていません</a></div>
+            <div class="alert-row"><div class="evid">もとになった記録：<a class="ev" href="12_minutes-list.html#m1211"><i data-i="minutes"></i>議事録 12/11</a><a class="ev" href="#"><i data-i="phone"></i>電話メモ 12/9</a></div><div class="alert-f"><button class="fb"><i data-i="good" class="i-s"></i>役に立った</button><button class="fb"><i data-i="x" class="i-s"></i>外れ</button></div></div>
+          </div>
+          <div class="alert sev-warn ai-made">
+            <div class="alert-h"><span class="tag tag-warn"><i data-i="warn"></i>注意</span><span class="tag tag-ai"><i data-i="ai"></i>AI</span><span class="xs muted">工期の遅れ</span><span class="when">昨日 18:40</span></div>
+            <div class="alert-t"><a href="04_case-list.html">港南ベーカリー 店舗改装：工程表より3日遅れ。年内（12/26）の引き渡しが危ない</a></div>
+            <div class="alert-row"><div class="evid">もとになった記録：<a class="ev" href="#"><i data-i="file"></i>工程表 12/9</a><a class="ev" href="#"><i data-i="chat"></i>日報 12/12</a></div><div class="alert-f"><button class="fb"><i data-i="good" class="i-s"></i>役に立った</button><button class="fb"><i data-i="x" class="i-s"></i>外れ</button></div></div>
+          </div>
+          <div class="alert sev-warn">
+            <div class="alert-h"><span class="tag tag-warn"><i data-i="warn"></i>注意</span><span class="tag tag-voice"><i data-i="hand"></i>人の声</span><span class="xs muted">詰まり中</span><span class="when">12/12</span></div>
+            <div class="alert-t"><a href="04_case-list.html">金子 拓也さん：グランテラス南新宿、理事会の日が決まらず注文が来ない（9日）</a></div>
+            <div class="alert-row"><div class="evid">もとになった記録：<a class="ev" href="#"><i data-i="chat"></i>LINE 12/12 19:05</a></div><div class="alert-f"><span class="reply-st wait"><i data-i="clock" class="i-s"></i>返事：まだ</span><a class="btn btn-sm" href="02_manager-home.html">返事を書く</a></div></div>
+          </div>
+          <div class="alert sev-warn">
+            <div class="alert-h"><span class="tag tag-warn"><i data-i="warn"></i>注意</span><span class="tag tag-rule"><i data-i="rule"></i>決まり</span><span class="xs muted">24時間 返事なし</span><span class="when">今朝 6:20</span></div>
+            <div class="alert-t"><a href="02_manager-home.html">林 大輔さんの「助けて」に、26時間だれも返していません</a></div>
+            <div class="alert-row"><div class="evid">もとになった記録：<a class="ev" href="#"><i data-i="chat"></i>LINE 12/13 6:20</a></div><div class="alert-f"><button class="fb"><i data-i="good" class="i-s"></i>役に立った</button><button class="fb"><i data-i="x" class="i-s"></i>外れ</button></div></div>
+          </div>
+          <div class="alert sev-warn">
+            <div class="alert-h"><span class="tag tag-warn"><i data-i="warn"></i>注意</span><span class="tag tag-rule"><i data-i="rule"></i>決まり</span><span class="xs muted">負担が増えていないか</span><span class="tag tag-line"><i data-i="lock"></i>部長と社長だけに見えます</span><span class="when">今朝 6:00</span></div>
+            <div class="alert-t"><a href="02_manager-home.html">小野寺 美咲さん：残業が先月より18時間多く、休日出勤が3回。有給は半年取れていません</a></div>
+            <p class="xs muted">退職の意思は分かりません。抱え込む前の声かけに使います。</p>
+            <div class="alert-row"><div class="evid">もとになった記録：<a class="ev" href="#"><i data-i="clock"></i>勤怠（ジョブカン勤怠）11/16〜12/13</a></div><div class="alert-f"><button class="fb"><i data-i="good" class="i-s"></i>役に立った</button><button class="fb"><i data-i="x" class="i-s"></i>外れ</button></div></div>
+          </div>
+          <div class="alert sev-warn">
+            <div class="alert-h"><span class="tag tag-warn"><i data-i="warn"></i>注意</span><span class="tag tag-rule"><i data-i="rule"></i>決まり</span><span class="xs muted">入金の遅れ</span><span class="when">今朝 6:00</span></div>
+            <div class="alert-t"><a href="04_case-list.html">北斗運輸 本社 応接室：入金 140万円が、期日から5日遅れています</a></div>
+            <div class="alert-row"><div class="evid">もとになった記録：<a class="ev" href="#"><i data-i="yen"></i>会計：入金の記録</a></div><div class="alert-f"><button class="fb"><i data-i="good" class="i-s"></i>役に立った</button><button class="fb"><i data-i="x" class="i-s"></i>外れ</button></div></div>
+          </div>
+
+          <div class="grp-h list-h"><i data-i="info" class="i-s"></i> 参考 ・ 4件</div>
+          <div class="alert sev-info">
+            <div class="alert-h"><span class="tag tag-muted"><i data-i="info"></i>参考</span><span class="tag tag-voice"><i data-i="hand"></i>人の声</span><span class="xs muted">助けて（返事済み）</span><span class="when">昨日 15:10</span></div>
+            <div class="alert-t">西田 和也さん（大阪・工事）：なにわ食品の現場で、追加の電源工事を口頭で頼まれた</div>
+            <div class="alert-row"><div class="evid">もとになった記録：<a class="ev" href="#"><i data-i="chat"></i>LINE 12/13 15:10</a></div><div class="alert-f"><span class="reply-st done"><i data-i="check" class="i-s"></i>返事済み（竹内支店長 15:32）</span></div></div>
+          </div>
+          <div class="alert sev-info ai-made">
+            <div class="alert-h"><span class="tag tag-muted"><i data-i="info"></i>参考</span><span class="tag tag-ai"><i data-i="ai"></i>AI</span><span class="xs muted">見積の返事</span><span class="when">今朝 6:10</span></div>
+            <div class="alert-t">見積 11件のうち3件が、出してから10日以上返事がありません（先月より2件多い）</div>
+            <div class="alert-row"><div class="evid">もとになった記録：<a class="ev" href="04_case-list.html"><i data-i="folder"></i>案件の記録 3件</a></div><div class="alert-f"><button class="fb"><i data-i="good" class="i-s"></i>役に立った</button><button class="fb"><i data-i="x" class="i-s"></i>外れ</button></div></div>
+          </div>
+          <div class="alert sev-info ai-made">
+            <div class="alert-h"><span class="tag tag-muted"><i data-i="info"></i>参考</span><span class="tag tag-ai"><i data-i="ai"></i>AI</span><span class="xs muted">引き合いの増減</span><span class="when">今朝 6:10</span></div>
+            <div class="alert-t">大阪支店の引き合いが、先月の同じ時期より5件多い（飲食の工場・事務所が中心）</div>
+            <div class="alert-row"><div class="evid">もとになった記録：<a class="ev" href="08_mail-sorting.html"><i data-i="mail"></i>問い合わせのメール 12通</a></div><div class="alert-f"><button class="fb"><i data-i="good" class="i-s"></i>役に立った</button><button class="fb"><i data-i="x" class="i-s"></i>外れ</button></div></div>
+          </div>
+          <div class="alert sev-info">
+            <div class="alert-h"><span class="tag tag-muted"><i data-i="info"></i>参考</span><span class="tag tag-rule"><i data-i="rule"></i>決まり</span><span class="xs muted">お金の見通し</span><span class="when">今朝 6:00</span></div>
+            <div class="alert-t"><a href="01_president-home.html">12/25 にお金がいちばん少なくなります（2,680万円）。手元に置きたい額 2,000万円は上回っています</a></div>
+            <div class="alert-row"><div class="evid">もとになった記録：<a class="ev" href="#"><i data-i="yen"></i>会計と請求書の予定</a></div><div class="alert-f"><button class="fb"><i data-i="good" class="i-s"></i>役に立った</button><button class="fb"><i data-i="x" class="i-s"></i>外れ</button></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右：選んだ知らせの中身 -->
+      <aside class="c-5 stack sticky">
+        <section class="card">
+          <div class="card-h">
+            <span class="tag tag-danger"><i data-i="danger"></i>重大</span><span class="tag tag-ai"><i data-i="ai"></i>AI が記録から拾いました</span>
+          </div>
+          <div class="card-b">
+            <h2 class="lg">しらかば商事：間仕切り追加のメールに、3日だれも返していません</h2>
+            <p class="sm sub mt-2">案件 <a href="05_case-detail.html">しらかば商事 本社移転 内装工事</a> ・ 担当 佐伯</p>
+
+            <div class="xs b sub mt-4 mb-2">もとになった記録</div>
+            <div class="record">
+              <div class="row-s xs muted"><i data-i="mail" class="i-s"></i>メール ・ 12/11（金）17:52 ・ 森下様（しらかば商事）→ 佐伯</div>
+              <div class="b sm mt-1">会議室Bの件（ご相談）</div>
+              <p class="sm mt-1">会議室Bを2部屋に分けたく、<mark>間仕切りの追加をお願いできますでしょうか</mark>。<mark>年明けの稼働に間に合わせたい</mark>と考えております。お見積りとあわせてご相談させてください。</p>
+              <div class="xs muted mt-2">このメールへの返信：<b class="t-danger">まだありません</b>（社内のだれからも）</div>
+            </div>
+
+            <div class="ai-box mt-4">
+              <div class="ai-box-h"><i data-i="ai"></i>AI が重大と見た理由（下書き）</div>
+              <ul class="dots sm">
+                <li>お客様が「お願い」と「期限」を書いている</li>
+                <li>着工（12/21）まで7日。間仕切りの業者の空きは 12/24 から</li>
+                <li>12/11 の議事録で、森下様が「年明けの稼働は動かせない」と話している</li>
+              </ul>
+            </div>
+            <div class="xs b sub mt-4 mb-2">金額の根拠（約186万円）</div>
+            <a class="record row-s" href="05_case-detail.html#tl"><i data-i="note" class="t-brand"></i><span class="sm">野村の概算メモ 12/12：間仕切り 142万円＋電気の配線 44万円（東栄電設の単価表から）</span></a>
+
+            <hr class="divider my-4">
+            <div class="split-h"><i data-i="mail" class="i-s"></i>お客様への返事　<span class="muted">（佐伯さんが出します）</span></div>
+            <div class="ai-box plain">
+              <div class="ai-box-h"><i data-i="ai"></i>返事の案（下書き）</div>
+              <p class="sm">森下様　ご相談ありがとうございます。間仕切りの追加は承れます。業者の都合で工期が2日延びる見込みのため、明日中に見積と工程の案をお送りします。</p>
+            </div>
+            <div class="row-s wrap mt-3">
+              <button class="btn btn-primary">佐伯さんに返事を頼む</button>
+              <a class="btn" href="05_case-detail.html">案件を開く</a>
+            </div>
+          </div>
+          <div class="card-f">
+            <span class="fb-l">この知らせへの感想（返事とは別。知らせを育てます）</span>
+            <button class="fb"><i data-i="good" class="i-s"></i>役に立った</button><button class="fb"><i data-i="x" class="i-s"></i>外れ</button>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-b compact">
+            <div class="row-s sm"><i data-i="ai" class="t-ai"></i><b>「返していないメール」の知らせ</b><span class="spacer"></span><span class="xs muted">11月</span></div>
+            <div class="row gap-l mt-2">
+              <div><div class="xs muted">役に立った</div><div><span class="num lg b t-good">18</span> <span class="xs sub">件</span></div></div>
+              <div><div class="xs muted">外れ</div><div><span class="num lg b">3</span> <span class="xs sub">件</span></div></div>
+              <div><div class="xs muted">押されていない</div><div><span class="num lg b">5</span> <span class="xs sub">件</span></div></div>
+            </div>
+            <p class="xs muted mt-2">外れの多くは「電話で返していた」もの。電話の記録も見るように直しました。</p>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</main>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

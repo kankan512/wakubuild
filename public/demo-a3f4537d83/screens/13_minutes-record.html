@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>録音する｜MIEROOT</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<!-- 2つの状態を1枚で見せる：ふつう＝録音の前（同意の確認）／ #rec を付けて開く＝録音中 -->
+<body data-page="minutes" data-root="../" data-user="野村 健太|工事部" data-role="staff" data-alerts="2">
+<div class="shell">
+<aside class="side" id="side"></aside>
+<main class="main">
+  <header class="topbar">
+    <div class="top-title">
+      <div class="crumb"><a href="12_minutes-list.html">議事録</a> ／ 録音する</div>
+      <h1><span class="only-prep">録音する</span><span class="only-rec">録音しています <span class="tag tag-rec">録音中</span></span></h1>
+      <div class="top-sub">パソコンのマイクで録音します。終わると、文字起こしと要約が自動で始まります。</div>
+    </div>
+    <div class="top-right">
+      <span class="xs muted">見本の切り替え</span><span class="state-sw"><a class="prep" href="#">録音の前</a><a class="rec" href="#rec">録音中</a></span>
+      <span class="disclaimer">画面はイメージです。数字はすべて架空です</span>
+    </div>
+  </header>
+
+  <div class="page">
+    <!-- 録音の前 -->
+    <div class="only-prep">
+      <div class="grid">
+        <section class="card c-7">
+          <div class="card-h"><h2 class="card-t"><i data-i="minutes"></i>会議のこと</h2><span class="card-meta">あとから「基本情報」で直せます</span></div>
+          <div class="card-b stack">
+            <label class="field"><span class="label">会議名</span><input class="input" value="間仕切り追加の社内相談"></label>
+            <div class="field"><span class="label">案件（いくつでも）</span>
+              <div class="row-s wrap"><a class="tag tag-case" href="05_case-detail.html"><i data-i="folder"></i>しらかば商事 本社移転 内装工事</a><a class="tag tag-add" href="#"><i data-i="plus"></i>案件を足す</a><span class="xs t-ai"><i data-i="ai" class="i-s"></i> カレンダーの予定の名前から当てました</span></div>
+            </div>
+            <div class="grid">
+              <label class="field c-6"><span class="label">会議の種類</span><select class="select"><option>社内の打ち合わせ</option></select><span class="hint">種類ごとに、要約の書き方が少し変わります</span></label>
+              <div class="field c-6"><span class="label">参加者（わかれば）</span><div class="row-s wrap mt-1"><span class="who sm"><span class="av s">野</span>野村</span><span class="who sm"><span class="av s">佐</span>佐伯</span><span class="who sm"><span class="av s">石</span>石田</span><span class="who sm"><span class="av s ext">山</span>山内様（東栄電設）</span></div></div>
+            </div>
+            <div class="row safe">
+              <label class="toggle"><input type="checkbox" checked><span></span></label>
+              <div><div class="sm b"><i data-i="monitor" class="i-s"></i> オンライン会議の音も拾う</div><div class="xs sub">ブラウザで共有した画面の音（オンラインで参加している人の声）も、一緒に録ります。今日は山内様がオンラインで参加します。</div></div>
+            </div>
+            <label class="field"><span class="label">会議メモ（任意。要約の手がかりになります）</span><textarea class="input" rows="3">話したいこと：間仕切りを足すか／工期が2日延びる件／森下様への返事（今日まで）／配線の見積を東栄電設に頼むか</textarea></label>
+            <div>
+              <div class="row"><span class="xs sub">今月の録音</span><span class="spacer"></span><span class="xs"><span class="num b">64</span> 時間 ／ 上限 <span class="num">200</span> 時間</span></div>
+              <div class="meter thin mt-1"><span style="width:32%"></span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card hero c-5">
+          <div class="card-h"><h2 class="card-t"><i data-i="shield" class="t-brand"></i>録音の前に、参加者に伝えましたか</h2></div>
+          <div class="card-b">
+            <p class="sm sub mb-3">録音は、参加者全員の了承があるときだけです。3つとも確かめると、録音を始められます。</p>
+            <div class="consent" data-gate-src="consent">
+              <label><input type="checkbox" checked><span>参加者全員に「録音します」と伝え、了承をもらった<small>社内：野村・佐伯・石田</small></span></label>
+              <label><input type="checkbox" checked><span>社外の参加者にも伝え、了承をもらった<small>山内様（東栄電設・オンライン）</small></span></label>
+              <label><input type="checkbox"><span>声と文字を、文字起こしと要約のために社外の AI のサービスへ送ることを伝えた<small>送り先は、議事録の設定で確かめられます</small></span></label>
+            </div>
+            <button class="btn btn-primary btn-lg w-full mt-4" data-gate="consent" onclick="location.hash='rec'"><i data-i="mic"></i>録音を始める</button>
+            <p class="xs t-warn mt-2 r" data-gate-left="consent">あと 1 つ確かめると、録音を始められます</p>
+            <hr class="divider my-3">
+            <ul class="stack-s xs sub">
+              <li><i data-i="history" class="i-s"></i> だれが・いつ確かめたかは、議事録に残ります。</li>
+              <li><i data-i="lock" class="i-s"></i> 完了するまでは、参加者と管理者だけが見られます。</li>
+              <li><i data-i="note" class="i-s"></i> 了承をもらえない人がいるときは、録音せずに<a href="#">メモで残す</a>。</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 録音中 -->
+    <div class="only-rec">
+      <div class="grid">
+        <section class="card hero c-7">
+          <div class="card-h"><h2 class="card-t">間仕切り追加の社内相談</h2><a class="tag tag-case" href="05_case-detail.html"><i data-i="folder"></i>しらかば商事 本社移転 内装工事</a></div>
+          <div class="card-b">
+            <div class="row">
+              <div>
+                <div class="xs sub">経過時間（10:00 から）</div>
+                <div class="rec-time">23:41</div>
+              </div>
+              <span class="spacer"></span>
+              <button class="btn btn-primary btn-lg" onclick="location.href='12_minutes-list.html'"><i data-i="stop"></i>録音を終える</button>
+            </div>
+            <div class="grid mt-5">
+              <div class="c-6">
+                <div class="row-s xs sub"><i data-i="mic" class="i-s"></i>マイクの音</div>
+                <div class="level mt-2"><i style="height:30%"></i><i style="height:55%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:85%"></i><i style="height:60%"></i><i style="height:75%"></i><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i class="off" style="height:20%"></i><i class="off" style="height:15%"></i><i class="off" style="height:12%"></i><i class="off" style="height:10%"></i></div>
+              </div>
+              <div class="c-6">
+                <div class="row-s xs sub"><i data-i="monitor" class="i-s"></i>オンライン会議の音</div>
+                <div class="level mt-2"><i style="height:20%"></i><i style="height:35%"></i><i style="height:25%"></i><i style="height:45%"></i><i style="height:30%"></i><i class="off" style="height:22%"></i><i class="off" style="height:18%"></i><i class="off" style="height:15%"></i><i class="off" style="height:12%"></i><i class="off" style="height:10%"></i><i class="off" style="height:10%"></i><i class="off" style="height:8%"></i><i class="off" style="height:8%"></i><i class="off" style="height:6%"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="facts">
+            <div class="fact"><span class="k"><i data-i="minutes" class="i-s"></i>文字にした行</span><span class="v"><span class="num">142</span>行</span></div>
+            <div class="fact"><span class="k"><i data-i="upload" class="i-s"></i>送信待ち</span><span class="v"><span class="num">0</span>件<small>欠けはありません</small></span></div>
+            <div class="fact"><span class="k"><i data-i="shield" class="i-s"></i>録音の同意</span><span class="v">確認済み<small>9:59 野村</small></span></div>
+          </div>
+        </section>
+
+        <div class="c-5 stack">
+          <div class="rec-quiet">
+            <i data-i="eye" class="i-l"></i>
+            <div class="b mt-2">文字起こしの本文は、録音を終えてから出します</div>
+            <div class="xs muted mt-1">会議の最中は、話すことに集中してください。録音の裏で、少しずつ文字にしています。</div>
+          </div>
+          <section class="card">
+            <div class="card-h"><h2 class="card-t">終えたあとの流れ</h2></div>
+            <div class="card-b tight">
+              <ol class="stack-s sm">
+                <li><span class="num b t-brand">1</span>　文字起こしと話者の区別（数分）</li>
+                <li><span class="num b t-brand">2</span>　AI が要約の下書きを作る（じっくり：AI がもう一度点検）</li>
+                <li><span class="num b t-brand">3</span>　できたら LINE で知らせます。確かめて「承認して完了」</li>
+              </ol>
+              <p class="xs muted mt-3">2時間たつと「まだ会議中ですか？」と聞きます。答えがないまま6時間たつと、そこまでで録音を閉じます。</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

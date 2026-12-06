@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>設定：業種と仕事の流れ｜MIEROOT</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body data-page="settings" data-root="../" data-user="大森 正樹|社長">
+<div class="shell">
+<aside class="side" id="side"></aside>
+<main class="main">
+  <header class="topbar">
+    <div class="top-title">
+      <div class="crumb">設定</div>
+      <h1>業種と仕事の流れ</h1>
+      <div class="top-sub">会社に合わせて、段階を使う・使わない、名前、知らせる日数を決めます</div>
+    </div>
+    <div class="top-right">
+      <span class="disclaimer">画面はイメージです。数字はすべて架空です</span>
+    </div>
+  </header>
+
+  <div class="page">
+    <div class="grid">
+      <nav class="c-3 card subnav" aria-label="設定のメニュー">
+        <a href="#">会社の情報</a>
+        <a class="on" href="#">業種と仕事の流れ</a>
+        <a href="#">知らせの決まり</a>
+        <a href="#">見られる範囲</a>
+        <a href="#">取り込むメールの決まり</a>
+        <a href="#">社員と役割</a>
+        <a href="#">AI を使う量（月の上限）</a>
+        <a href="09_data-connections.html">データのつながり（見るだけ）</a>
+        <p class="xs muted subnav-note">外のソフトとのつなぎ込みは <span class="nowrap">WAKU BUILD</span> が設定します。足したいときは、つながりの画面から依頼できます。</p>
+      </nav>
+
+      <div class="c-9 stack">
+        <section class="card">
+          <div class="card-h"><h2 class="card-t">業種</h2><span class="card-meta">業種を選ぶと、段階・物差し・知らせのひな形がまとめて入ります</span></div>
+          <div class="card-b">
+            <div class="grid stretch">
+              <label class="radio-card on c-4">
+                <span class="row-s"><input type="radio" name="ind" checked class="cb"><i data-i="building" class="t-brand"></i><b>建築・内装</b><span class="spacer"></span><span class="tag tag-rule">使用中</span></span>
+                <span class="xs sub">引き合いからアフターまで、失注を含めて14段階。まだ決まっていないこと・工期の遅れ・粗利の基準の知らせ</span>
+              </label>
+              <label class="radio-card c-4">
+                <span class="row-s"><input type="radio" name="ind" class="cb"><i data-i="sliders"></i><b>製造業</b></span>
+                <span class="xs sub">内示・確定注文・生産計画など15段階。内示の一部だけ確定も扱える</span>
+              </label>
+              <a class="radio-card c-4" href="11_store-home.html">
+                <span class="row-s"><input type="radio" name="ind" class="cb"><i data-i="store"></i><b>店舗</b></span>
+                <span class="xs sub">集客・来店・接客・購入など8段階。お客様カルテと月の行動計画</span>
+              </a>
+            </div>
+            <div class="ai-box mt-4 row">
+              <i data-i="ai" class="i-l t-ai"></i>
+              <div class="w-full">
+                <div class="ai-box-h">困りごとから、AI が設定の案を作ります（下書き）</div>
+                <input class="input" value="内装の会社で、案件が止まっているのに気づけない。見積の粗利が低いまま出てしまう。">
+              </div>
+              <button class="btn btn-ai">案を作る</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-h"><h2 class="card-t">この会社の流れ</h2><span class="card-meta">使う段階 7 ・ 失注はどの段階からでも</span></div>
+          <div class="card-b">
+            <ol class="route">
+              <li class="stop done"><span class="node"></span><span class="lbl">引き合い</span><span class="date">5日</span></li>
+              <li class="stop done"><span class="node"></span><span class="lbl">見積</span><span class="date">10日</span></li>
+              <li class="stop done"><span class="node"></span><span class="lbl">内示</span><span class="date">7日</span></li>
+              <li class="stop done"><span class="node"></span><span class="lbl">受注</span><span class="date">14日</span></li>
+              <li class="stop done"><span class="node"></span><span class="lbl">工事中</span><span class="date">工程より3日遅れ</span></li>
+              <li class="stop done"><span class="node"></span><span class="lbl">完工</span><span class="date">7日</span></li>
+              <li class="stop done"><span class="node"></span><span class="lbl">請求</span><span class="date">入金期日を過ぎたら</span></li>
+            </ol>
+            <p class="xs muted mt-3 c">駅の下の数字は「この日数、動かなかったら知らせる」です</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-h"><h2 class="card-t">段階の一覧</h2><span class="card-meta">建築・内装で考えられる最大の流れ（失注を含めて14段階）から選びます</span></div>
+          <div class="card-b flush">
+            <table class="tbl flow-tbl">
+              <thead><tr><th>使う</th><th>この会社での名前</th><th>もとの名前</th><th>次へ進むのに必要なこと</th><th>知らせる日数</th></tr></thead>
+              <tbody>
+                <tr><td><label class="toggle"><input type="checkbox" checked><span></span></label></td><td><input class="input s" value="引き合い"></td><td class="sm muted">引き合い</td><td class="sm">お客様の名前・連絡先</td><td><span class="days-in"><input class="input s" value="5">日</span></td></tr>
+                <tr class="off"><td><label class="toggle"><input type="checkbox"><span></span></label></td><td><input class="input s" value="現地調査" disabled></td><td class="sm muted">現地調査</td><td class="sm muted">—</td><td class="sm muted">—</td></tr>
+                <tr class="off"><td><label class="toggle"><input type="checkbox"><span></span></label></td><td><input class="input s" value="設計・図面" disabled></td><td class="sm muted">設計・図面</td><td class="sm muted">—</td><td class="sm muted">—</td></tr>
+                <tr><td><label class="toggle"><input type="checkbox" checked><span></span></label></td><td><input class="input s" value="見積"></td><td class="sm muted">見積</td><td class="sm">見積書（粗利率 22% 未満は社長の承認）</td><td><span class="days-in"><input class="input s" value="10">日</span></td></tr>
+                <tr><td><label class="toggle"><input type="checkbox" checked><span></span></label></td><td><input class="input s" value="内示"></td><td class="sm muted">内示</td><td class="sm">金額・着工日</td><td><span class="days-in"><input class="input s" value="7">日</span></td></tr>
+                <tr class="renamed"><td><label class="toggle"><input type="checkbox" checked><span></span></label></td><td><input class="input s" value="受注"><div class="xs t-brand mt-1"><i data-i="edit" class="i-s"></i> 名前を変えています</div></td><td class="sm muted">受注（契約）</td><td class="sm">注文書または契約書</td><td><span class="days-in"><input class="input s" value="14">日</span></td></tr>
+                <tr class="off"><td><label class="toggle"><input type="checkbox"><span></span></label></td><td><input class="input s" value="着工前の準備" disabled></td><td class="sm muted">着工前の準備</td><td class="sm muted">—</td><td class="sm muted">—</td></tr>
+                <tr><td><label class="toggle"><input type="checkbox" checked><span></span></label></td><td><input class="input s" value="工事中"></td><td class="sm muted">工事中</td><td class="sm">工程表</td><td class="sm">工程表より<br><span class="days-in"><input class="input s" value="3">日</span> 遅れたら</td></tr>
+                <tr class="renamed"><td><label class="toggle"><input type="checkbox" checked><span></span></label></td><td><input class="input s" value="完工"><div class="xs t-brand mt-1"><i data-i="edit" class="i-s"></i> 名前を変えています</div></td><td class="sm muted">完工・検査</td><td class="sm">検査の書類</td><td><span class="days-in"><input class="input s" value="7">日</span></td></tr>
+                <tr class="off"><td><label class="toggle"><input type="checkbox"><span></span></label></td><td><input class="input s" value="引き渡し" disabled></td><td class="sm muted">引き渡し</td><td class="sm muted">—</td><td class="sm muted">—</td></tr>
+                <tr><td><label class="toggle"><input type="checkbox" checked><span></span></label></td><td><input class="input s" value="請求"></td><td class="sm muted">請求</td><td class="sm">請求書の番号</td><td class="sm">入金期日を過ぎたら</td></tr>
+                <tr class="off"><td><label class="toggle"><input type="checkbox"><span></span></label></td><td><input class="input s" value="入金" disabled></td><td class="sm muted">入金</td><td class="sm muted" colspan="2">使わない：入金は「お金の見通し」で見ています</td></tr>
+                <tr class="off"><td><label class="toggle"><input type="checkbox"><span></span></label></td><td><input class="input s" value="アフター" disabled></td><td class="sm muted">アフター</td><td class="sm muted">—</td><td class="sm muted">—</td></tr>
+                <tr><td><span class="tag tag-muted"><i data-i="lock"></i>必ず</span></td><td><input class="input s" value="失注"></td><td class="sm muted">失注</td><td class="sm">失注の理由（どの段階からでも）</td><td class="sm muted">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="actionbar">
+            <span class="sm sub"><i data-i="info" class="i-s"></i> だれがいつ何を変えたかは、記録に残ります</span>
+            <span class="spacer"></span>
+            <button class="btn btn-ghost">元に戻す</button>
+            <button class="btn btn-primary">変更を保存する</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

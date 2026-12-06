@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>案件一覧｜MIEROOT</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body data-page="cases" data-root="../" data-user="大森 正樹|社長">
+<div class="shell">
+<aside class="side" id="side"></aside>
+<main class="main">
+  <header class="topbar">
+    <div class="top-title">
+      <h1>案件</h1>
+      <div class="top-sub">進行中 56件 ・ 12/14 8:30 時点</div>
+    </div>
+    <div class="top-right">
+      <div class="search"><i data-i="search"></i>案件名・お客様・担当で探す</div>
+      <button class="btn btn-primary"><i data-i="plus"></i>案件を登録する</button>
+      <span class="disclaimer">画面はイメージです。数字はすべて架空です</span>
+    </div>
+  </header>
+
+  <div class="page">
+    <div class="asof"><span class="old"><i data-i="file" class="i-s"></i>工事の予定は前回分</span>工事中・完工の進みは ANDPAD 12/9（水）9:10 の取り込み分。次は 12/16（水）<span class="sep">｜</span>ほかは今朝の分<a href="09_data-connections.html">つながりを見る <i data-i="right" class="i-s"></i></a></div>
+    <section class="card">
+      <div class="card-b">
+        <div class="flow">
+          <a href="#g1"><span class="st">14</span><span class="nm">引き合い</span><span class="stuck has"><i data-i="pause" class="i-s"></i>止まり 2</span></a>
+          <a href="#g2"><span class="st">11</span><span class="nm">見積</span><span class="stuck has"><i data-i="pause" class="i-s"></i>止まり 3</span></a>
+          <a href="#g3"><span class="st">4</span><span class="nm">内示</span><span class="stuck has"><i data-i="pause" class="i-s"></i>止まり 1</span></a>
+          <a href="#g4"><span class="st">6</span><span class="nm">受注</span><span class="stuck none">止まり 0</span></a>
+          <a href="#g5"><span class="st">9</span><span class="nm">工事中</span><span class="stuck has"><i data-i="pause" class="i-s"></i>遅れ 1</span></a>
+          <a href="#g6"><span class="st">5</span><span class="nm">完工</span><span class="stuck has"><i data-i="pause" class="i-s"></i>止まり 1</span></a>
+          <a href="#g7"><span class="st">7</span><span class="nm">請求</span><span class="stuck danger"><i data-i="danger" class="i-s"></i>入金遅れ 2（重大 1）</span></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="row wrap">
+      <nav class="tabs">
+        <a class="tab on" href="#">すべて <span class="cnt">56</span></a>
+        <a class="tab" href="#">止まっている <span class="cnt">10</span></a>
+        <a class="tab" href="#">決まっていないことがある <span class="cnt">21</span></a>
+        <a class="tab" href="#">期限が今週 <span class="cnt">8</span></a>
+        <a class="tab" href="#">失注 <span class="cnt">3</span></a>
+      </nav>
+      <span class="spacer"></span>
+      <div class="row-s">
+        <span class="xs muted"><i data-i="filter" class="i-s"></i> 絞り込み</span>
+        <select class="select s w-s"><option>部：すべて</option><option>東京営業部</option><option>大阪支店</option></select>
+        <select class="select s w-s"><option>担当：すべて</option></select>
+        <select class="select s w-m"><option>金額：すべて</option><option>1,000万円以上</option></select>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="card-b flush">
+        <table class="tbl">
+          <thead>
+            <tr><th class="w-case">案件</th><th>段階</th><th>この段階で</th><th class="c">まだ決まって<br>いないこと</th><th>担当</th><th class="r">金額（税抜）</th><th>次に気にすること</th></tr>
+          </thead>
+          <tbody>
+            <tr class="grp" id="g1"><td colspan="7">引き合い ・ 14件（知らせるのは5日動かないとき）</td></tr>
+            <tr>
+              <td><a class="name" href="#">ひまわり保育園 2階 改装</a><div class="xs muted">社会福祉法人ひまわり会</div></td>
+              <td><span class="mroute"><i class="n warn"></i><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+              <td><span class="tag tag-warn"><i data-i="pause"></i>8日 止まっている</span></td>
+              <td class="c num">1</td>
+              <td><span class="who"><span class="av s">宮</span>宮田</span></td>
+              <td class="r"><span class="num">420</span><span class="xs sub">万円</span><div class="xs muted">概算</div></td>
+              <td class="sm">現地を見る日が決まっていない</td>
+            </tr>
+            <tr>
+              <td><a class="name" href="#">ことぶき薬局 新店（大阪）</a><div class="xs muted">株式会社ことぶき</div></td>
+              <td><span class="mroute"><i class="n warn"></i><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+              <td><span class="tag tag-warn"><i data-i="pause"></i>6日 止まっている</span></td>
+              <td class="c num muted">0</td>
+              <td><span class="who"><span class="av s">竹</span>竹内</span></td>
+              <td class="r"><span class="num">650</span><span class="xs sub">万円</span><div class="xs muted">概算</div></td>
+              <td class="sm">図面をまだ受け取っていない</td>
+            </tr>
+            <tr><td colspan="7" class="xs"><a href="#">引き合いのほかの 12件を見る</a></td></tr>
+
+            <tr class="grp" id="g2"><td colspan="7">見積 ・ 11件（知らせるのは10日動かないとき）</td></tr>
+            <tr>
+              <td><a class="name" href="#">さくら坂歯科 新規開業</a><div class="xs muted">さくら坂歯科（開業準備室）</div></td>
+              <td><span class="mroute"><i class="d"></i><i class="n warn"></i><i></i><i></i><i></i><i></i><i></i></span></td>
+              <td><span class="tag tag-warn"><i data-i="pause"></i>12日 止まっている</span></td>
+              <td class="c num">2</td>
+              <td><span class="who"><span class="av s">東</span>東</span></td>
+              <td class="r"><span class="num">2,380</span><span class="xs sub">万円</span></td>
+              <td class="sm"><span class="tag tag-voice"><i data-i="hand"></i>助けて</span> 電気工事の単価が分からない</td>
+            </tr>
+            <tr>
+              <td><a class="name" href="#">青葉台こどもクリニック 内装改修</a><div class="xs muted">医療法人あおば会</div></td>
+              <td><span class="mroute"><i class="d"></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i></span></td>
+              <td><span class="tag tag-muted">3日</span></td>
+              <td class="c num">1</td>
+              <td><span class="who"><span class="av s">佐</span>佐伯</span></td>
+              <td class="r"><span class="num">1,240</span><span class="xs sub">万円</span></td>
+              <td class="sm"><span class="tag tag-danger"><i data-i="danger"></i>粗利率 14.8%</span> 基準 22% を下回る。社長の承認待ち</td>
+            </tr>
+            <tr>
+              <td><a class="name" href="#">北斗不動産 モデルルーム</a><div class="xs muted">北斗不動産株式会社</div></td>
+              <td><span class="mroute"><i class="d"></i><i class="n warn"></i><i></i><i></i><i></i><i></i><i></i></span></td>
+              <td><span class="tag tag-warn"><i data-i="pause"></i>15日 止まっている</span></td>
+              <td class="c num muted">0</td>
+              <td><span class="who"><span class="av s">小</span>小野寺</span></td>
+              <td class="r"><span class="num">890</span><span class="xs sub">万円</span></td>
+              <td class="sm">見積を出してから返事がない</td>
+            </tr>
+            <tr>
+              <td><a class="name" href="#">みどり台ゼミナール 教室増設</a><div class="xs muted">有限会社みどり台教育</div></td>
+              <td><span class="mroute"><i class="d"></i><i class="n warn"></i><i></i><i></i><i></i><i></i><i></i></span></td>
+              <td><span class="tag tag-warn"><i data-i="pause"></i>11日 止まっている</span></td>
+              <td class="c num">1</td>
+              <td><span class="who"><span class="av s">金</span>金子</span></td>
+              <td class="r"><span class="num">560</span><span class="xs sub">万円</span></td>
+              <td class="sm">工事の時期（春休み）が決まっていない</td>
+            </tr>
+
+            <tr><td colspan="7" class="xs"><a href="#">見積のほかの 7件を見る</a></td></tr>
+
+            <tr class="grp" id="g3"><td colspan="7">内示 ・ 4件（知らせるのは7日動かないとき）</td></tr>
+            <tr>
+              <td><a class="name" href="#">グランテラス南新宿 共用部の改修</a><div class="xs muted">南新宿管理組合（設計：こだま設計）</div></td>
+              <td><span class="mroute"><i class="d"></i><i class="d"></i><i class="n warn"></i><i></i><i></i><i></i><i></i></span></td>
+              <td><span class="tag tag-warn"><i data-i="pause"></i>9日 止まっている</span></td>
+              <td class="c num">3</td>
+              <td><span class="who"><span class="av s">金</span>金子</span></td>
+              <td class="r"><span class="num">3,450</span><span class="xs sub">万円</span></td>
+              <td class="sm"><span class="tag tag-voice"><i data-i="hand"></i>詰まり中</span> 理事会の日が決まらず注文が来ない</td>
+            </tr>
+
+            <tr><td colspan="7" class="xs"><a href="#">内示のほかの 3件を見る</a></td></tr>
+
+            <tr class="grp" id="g4"><td colspan="7">受注 ・ 6件（知らせるのは14日動かないとき）</td></tr>
+            <tr>
+              <td><a class="name" href="05_case-detail.html">しらかば商事 本社移転 内装工事</a><div class="xs muted">株式会社しらかば商事</div></td>
+              <td><span class="mroute"><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i><i></i><i></i><i></i></span></td>
+              <td><span class="tag tag-muted">10日</span></td>
+              <td class="c num b">4</td>
+              <td><span class="who"><span class="av s">佐</span>佐伯</span></td>
+              <td class="r"><span class="num">2,860</span><span class="xs sub">万円</span></td>
+              <td class="sm"><span class="tag tag-warn"><i data-i="warn"></i>着工まで7日</span> 床材の品番・間仕切りが未決</td>
+            </tr>
+            <tr>
+              <td><a class="name" href="#">港北デンタルラボ 作業場</a><div class="xs muted">株式会社港北デンタルラボ</div></td>
+              <td><span class="mroute"><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i><i></i><i></i><i></i></span></td>
+              <td><span class="tag tag-muted">4日</span></td>
+              <td class="c num muted">0</td>
+              <td><span class="who"><span class="av s">林</span>林</span></td>
+              <td class="r"><span class="num">740</span><span class="xs sub">万円</span></td>
+              <td class="sm"><span class="tag tag-voice"><i data-i="hand"></i>助けて</span> 内装業者が年末で手配できない（26時間 返事なし）</td>
+            </tr>
+
+            <tr><td colspan="7" class="xs"><a href="#">受注のほかの 4件を見る</a></td></tr>
+
+            <tr class="grp" id="g5"><td colspan="7">工事中 ・ 9件（知らせるのは工程表より3日遅れたとき）・ 工程は 12/9 の取り込み分</td></tr>
+            <tr>
+              <td><a class="name" href="#">港南ベーカリー 店舗改装</a><div class="xs muted">有限会社港南ベーカリー</div></td>
+              <td><span class="mroute"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n warn"></i><i></i><i></i></span></td>
+              <td><span class="tag tag-warn"><i data-i="warn"></i>工程より3日遅れ</span></td>
+              <td class="c num">1</td>
+              <td><span class="who"><span class="av s">野</span>野村</span></td>
+              <td class="r"><span class="num">980</span><span class="xs sub">万円</span></td>
+              <td class="sm">年内（12/26）の引き渡しが<span class="nowrap">危ない</span></td>
+            </tr>
+            <tr>
+              <td><a class="name" href="#">レンガ通り美容室 改装</a><div class="xs muted">ヘアサロン ルポ</div></td>
+              <td><span class="mroute"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i><i></i><i></i></span></td>
+              <td><span class="tag tag-good"><i data-i="check"></i>工程どおり</span></td>
+              <td class="c num muted">0</td>
+              <td><span class="who"><span class="av s">小</span>小野寺</span></td>
+              <td class="r"><span class="num">620</span><span class="xs sub">万円</span></td>
+              <td class="sm muted">完工 12/19 予定</td>
+            </tr>
+
+            <tr><td colspan="7" class="xs"><a href="#">工事中のほかの 7件を見る</a></td></tr>
+
+            <tr class="grp" id="g6"><td colspan="7">完工 ・ 5件（知らせるのは7日動かないとき）</td></tr>
+            <tr>
+              <td><a class="name" href="#">あおば会計事務所 移転</a><div class="xs muted">あおば会計事務所</div></td>
+              <td><span class="mroute"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n warn"></i><i></i></span></td>
+              <td><span class="tag tag-warn"><i data-i="pause"></i>9日 止まっている</span></td>
+              <td class="c num">1</td>
+              <td><span class="who"><span class="av s">宮</span>宮田</span></td>
+              <td class="r"><span class="num">1,120</span><span class="xs sub">万円</span></td>
+              <td class="sm">検査の書類がそろわず、請求が出せない</td>
+            </tr>
+
+            <tr><td colspan="7" class="xs"><a href="#">完工のほかの 4件を見る</a></td></tr>
+
+            <tr class="grp" id="g7"><td colspan="7">請求 ・ 7件（知らせるのは入金期日を過ぎたとき）</td></tr>
+            <tr>
+              <td><a class="name" href="#">なにわ食品 工場事務所（大阪）</a><div class="xs muted">なにわ食品株式会社</div></td>
+              <td><span class="mroute"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n danger"></i></span></td>
+              <td><span class="tag tag-danger"><i data-i="danger"></i>入金が21日遅れ</span></td>
+              <td class="c num muted">0</td>
+              <td><span class="who"><span class="av s">竹</span>竹内</span></td>
+              <td class="r"><span class="num">240</span><span class="xs sub">万円</span><div class="xs muted nowrap">未入金</div></td>
+              <td class="sm">先方の経理担当が11月に交代</td>
+            </tr>
+            <tr>
+              <td><a class="name" href="#">北斗運輸 本社 応接室</a><div class="xs muted">北斗運輸株式会社</div></td>
+              <td><span class="mroute"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n warn"></i></span></td>
+              <td><span class="tag tag-warn"><i data-i="warn"></i>入金が5日遅れ</span></td>
+              <td class="c num muted">0</td>
+              <td><span class="who"><span class="av s">林</span>林</span></td>
+              <td class="r"><span class="num">140</span><span class="xs sub">万円</span><div class="xs muted nowrap">未入金</div></td>
+              <td class="sm">振込の予定日を確かめ中</td>
+            </tr>
+            <tr><td colspan="7" class="xs"><a href="#">請求のほかの 5件を見る</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-f"><i data-i="info" class="i-s"></i>段階ごとに、止まっている案件と決まっていないことがある案件を上に出しています。人の名前で並べ替えはしません。<span class="spacer"></span><span class="legend"><span><span class="mroute"><i class="d"></i></span>済んだ段階</span><span><span class="mroute"><i class="n"></i></span>いまの段階</span></span></div>
+    </section>
+  </div>
+</main>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

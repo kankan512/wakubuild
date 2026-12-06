@@ -1,0 +1,73 @@
+/* MIEROOT tokens — 色・文字・余白などの決まった値。画面ではこの値だけを使う */
+@import url("https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Barlow:wght@500;600;700&display=swap");
+
+:root {
+  /* 墨・紙 */
+  --c-ink: #17232B;
+  --c-ink-2: #43515A;
+  --c-ink-3: #5F6C74;
+  --c-ink-4: #8A959B;          /* 飾りの線・無効のみ。文字には使わない */
+  --c-line: #D9E0DF;
+  --c-line-2: #E8ECEB;
+  --c-bg: #F1F4F3;
+  --c-surface: #FFFFFF;
+  --c-surface-2: #F7F9F8;
+
+  /* 会社の色（藍） */
+  --c-brand: #1F3A5F;
+  --c-brand-2: #2C5283;
+  --c-brand-3: #7F97B8;
+  --c-brand-50: #E9EEF5;
+  --c-brand-100: #D3DDEA;
+
+  /* 意味の色 */
+  --c-danger: #B42318;   --c-danger-bg: #FDEDEB;  --c-danger-line: #F1C3BD;
+  --c-warn: #8F5300;     --c-warn-bg: #FFF4DC;    --c-warn-line: #EED39A;
+  --c-good: #23704A;     --c-good-bg: #E6F4EC;    --c-good-line: #B8DDC7;
+  --c-ai: #0C6B70;       --c-ai-bg: #E5F3F3;      --c-ai-line: #79BDBF;
+  --c-voice: #86357F;    --c-voice-bg: #F7EBF5;   --c-voice-line: #DDB7D8;
+  --c-muted-bg: #EEF1F1;
+
+  /* 文字 */
+  --f-body: "BIZ UDPGothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --f-head: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --f-num: "Barlow", "Helvetica Neue", Arial, sans-serif;
+
+  --fs-xs: 13px;              /* 札・注記の下限（比較評価のあと 12→13。資料に縮めて貼っても読めるように） */
+  --fs-sm: 14px;              /* 本文の下限（13→14） */
+  --fs-md: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+  --fs-num-s: 28px;            /* 小さめの数字（スマホの目標・カードの中の金額） */
+  --fs-num-m: 34px;
+  --fs-num-l: 46px;
+  --fs-num-xl: 64px;           /* 残り日数など、1画面に1つだけの数字 */
+
+  --lh-tight: 1.3;
+  --lh-body: 1.65;
+
+  /* 余白 */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --s-8: 40px;
+  --s-9: 56px;
+
+  /* 角丸・影 */
+  --r-s: 6px;
+  --r-m: 10px;
+  --r-l: 14px;
+  --r-pill: 999px;
+  --sh-1: 0 1px 2px rgba(23, 35, 43, .05);
+  --sh-2: 0 6px 20px rgba(23, 35, 43, .10);
+
+  /* 骨組み */
+  --side-w: 244px;
+  --top-h: 76px;
+  --page-pad: 32px;
+}
