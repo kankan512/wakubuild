@@ -14,6 +14,16 @@ const products = [
     imageAlt: 'しあわせ日報のサービスイメージ',
     imageClass: '',
   },
+  {
+    title: 'MIEROOT',
+    kana: 'ミエルート',
+    description: '会社の数字と案件が、毎朝見えるダッシュボード。AIが先回りして、問題の芽を知らせます。',
+    image: '/top/service-3.jpg',
+    imageAlt: 'MIEROOTのサービスイメージ',
+    imageClass: '',
+    badge: 'new',
+    link: '/mieroot',
+  },
 ];
 ---
 
@@ -56,14 +66,14 @@ const products = [
       <!-- SP: small pink ellipse bottom-left (Figma node 1:638) — overflows left edge -->
       <img src="/shape/shape_pink.svg" class="pointer-events-none select-none absolute -bottom-12 -left-8 z-0 md:hidden w-[119px] h-[95px]" aria-hidden="true" />
 
-      <div class="mt-12 grid gap-y-12 md:mt-16 md:grid-cols-2 md:gap-x-[4.25rem] md:gap-y-0">
+      <div class="mt-12 grid gap-y-12 md:mt-16 md:grid-cols-3 md:gap-x-8 lg:gap-x-12 md:gap-y-0">
         {products.map((product) => (
-          <article class="mx-auto w-full max-w-[270px] md:max-w-[450px]">
+          <article class="relative mx-auto w-full max-w-[270px] md:max-w-[450px]">
             <div class="relative flex aspect-[45/31] items-center justify-center bg-white">
               <span
                 class="absolute left-0 top-0 flex h-[24px] w-[60px] md:h-[41px] md:w-[101px] items-center justify-center bg-primary pt-0.5 font-futura text-[15px] md:text-[26px] leading-none text-white"
               >
-                <span class="relative -top-[2px]">saas</span>
+                <span class="relative -top-[2px]">{product.badge ?? 'saas'}</span>
               </span>
 
               <img
@@ -82,13 +92,25 @@ const products = [
               class="mt-5 text-center font-sans text-[18px] md:text-[clamp(26px,2.1vw,28px)] leading-tight font-extrabold tracking-[0.05em] text-[#464646]"
               style="font-variation-settings:'CTGR' 100,'wdth' 100;"
             >
-              {product.title}
+              {product.link ? (
+                <a href={product.link} class="after:absolute after:inset-0 hover:text-primary">
+                  {product.title}
+                </a>
+              ) : product.title}
             </h3>
+            {product.kana && (
+              <p class="mt-1 text-center font-sans text-[12px] md:text-[14px] font-bold text-[#464646]">{product.kana}</p>
+            )}
             <p
               class="mt-3 max-w-[30rem] text-left md:text-center md:mx-auto text-[12px] md:text-[16px] leading-[1.8] text-[#464646] md:max-w-[20rem]"
             >
               {product.description}
             </p>
+            {product.link && (
+              <p class="mt-3 text-left md:text-center">
+                <span class="font-display font-semibold text-primary text-[12px] md:text-[14px] tracking-wide">詳しく見る →</span>
+              </p>
+            )}
           </article>
         ))}
       </div>
