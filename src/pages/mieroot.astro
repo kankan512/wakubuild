@@ -6,7 +6,7 @@ import SectionLabel from '../components/SectionLabel.astro';
 // MIEROOT（ミエルート）紹介ページ
 // 元の資料：wb-products/wb-dashbord/docs/01_製品概要_たたき台_v5.md
 // 注意：
-// - 製品は提供前。「導入実績」「〇社が導入」「補助金の対象」とは書かない。提供開始日も書かない
+// - 2026-12-08 から提供中（田中さんの指示）。「〇社が導入」「補助金の対象」とはまだ書かない
 // - 補助金は「登録を準備中」まで
 // - 料金は wb-dashbord/docs/02_料金案_v2.md（2026-12-06 決定）。税込を主にし、税抜を添える（特商法のページが税込表示のため）。「〜円から」は使わない
 // - つなぎ込みは当社が設定する（お客様の画面からはつながない）。サーバーと AI はお客様の契約
@@ -38,7 +38,7 @@ const productInfo = [
   { label: 'AI', value: 'お客様が AI の会社と直接契約し、その鍵（API キー）を設定して使います' },
   { label: 'つなぎ込み', value: '今お使いのソフトとのつなぎ込みは、当社が設定します' },
   { label: '使う道具', value: 'パソコンのブラウザ、スマートフォン、LINE' },
-  { label: '提供の状況', value: '提供前です。先行導入のご相談を受け付けています' },
+  { label: '提供の状況', value: '提供中です。導入のご相談を受け付けています' },
 ];
 
 const points = [
@@ -261,7 +261,7 @@ const safety = [
 
 <Layout
   title="MIEROOT（ミエルート） | WAKU BUILD"
-  description="MIEROOT（ミエルート）は、WAKU BUILD株式会社が開発する中小企業向けのダッシュボードです。会社の数字と案件が毎朝見え、AI が先回りして問題の芽を知らせます。先行導入のご相談を受け付けています。"
+  description="MIEROOT（ミエルート）は、WAKU BUILD株式会社が開発する中小企業向けのダッシュボードです。会社の数字と案件が毎朝見え、AI が先回りして問題の芽を知らせます。導入のご相談を受け付けています。"
   pathname="/mieroot"
 >
   <PageHero
@@ -276,7 +276,7 @@ const safety = [
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
         <div class="space-y-6">
           <span class="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-sm font-bold text-[#464646]">
-            先行導入のご相談を受け付けています
+            導入のご相談を受け付けています
           </span>
           <h2 class="font-sans font-bold text-[#464646] text-2xl md:text-3xl leading-snug">
             会社の数字と案件を1か所に集め、<br class="hidden sm:block" />毎朝、役割ごとに見せます。
@@ -643,7 +643,7 @@ const safety = [
           </figcaption>
         </figure>
       </div>
-      <p class="mt-6 text-xs text-slate-500">画面は開発中のものです。変わることがあります。画像を押すと大きく開きます。</p>
+      <p class="mt-6 text-xs text-slate-500">画面は改良のため変わることがあります。画像を押すと大きく開きます。</p>
     </div>
   </section>
 
@@ -847,7 +847,7 @@ const safety = [
     <div class="section-container">
       <div class="bg-accent rounded-3xl py-16 md:py-20 px-6 md:px-8 text-center max-w-4xl mx-auto">
         <p class="section-label mb-4">CONTACT</p>
-        <h2 class="font-bold text-2xl md:text-4xl text-[#464646] mb-4 leading-snug">先行導入のご相談を<br class="sm:hidden" />受け付けています</h2>
+        <h2 class="font-bold text-2xl md:text-4xl text-[#464646] mb-4 leading-snug">導入のご相談を<br class="sm:hidden" />受け付けています</h2>
         <p class="text-sm md:text-base mb-8 leading-relaxed">
           使っているソフトの一覧をお聞かせください。つなげるかどうかを、その場でお伝えします。
         </p>
