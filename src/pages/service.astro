@@ -15,12 +15,21 @@ const products = [
     image: '/top/service-2.jpg',
     imageAlt: 'しあわせ日報のサービスイメージ',
   },
+  {
+    title: 'MIEROOT（ミエルート）',
+    description: '会社の数字と案件が毎朝見える、中小企業のためのダッシュボード。AIが先回りして問題の芽を知らせます。今お使いのソフトとのつなぎ込みは当社が設定します。サーバーとAIはお客様のご契約で、データはお客様専用の環境に置きます。先行導入のご相談を受け付けています。',
+    image: '/images/mieroot/01_president-home.jpg',
+    imageAlt: 'MIEROOTの画面イメージ（数字はすべて架空です）',
+    badge: 'new',
+    note: '※画面はイメージです。数字はすべて架空です。',
+    link: '/mieroot',
+  },
 ];
 ---
 
 <Layout
   title="PRODUCTS | WAKU BUILD"
-  description="WAKU BUILD（ワクビル）の製品情報。AIを活用したSaaSプロダクト「議事録革命」「しあわせ日報」を提供しています。"
+  description="WAKU BUILD（ワクビル）の製品情報。AIを活用したプロダクト「議事録革命」「しあわせ日報」「MIEROOT（ミエルート）」を提供しています。"
   pathname="/service"
 >
   <PageHero title="PRODUCTS" subtitle="製品情報" />
@@ -34,7 +43,7 @@ const products = [
           <div class="w-full md:w-1/2">
             <div class="relative overflow-hidden rounded-2xl">
               <span class="absolute top-4 left-4 z-10 flex items-center justify-center bg-primary font-futura text-white text-sm px-4 py-1">
-                saas
+                {product.badge ?? 'saas'}
               </span>
               <img
                 src={product.image}
@@ -54,6 +63,14 @@ const products = [
             <p class="font-sans text-[#464646] text-base leading-relaxed">
               {product.description}
             </p>
+            {product.note && (
+              <p class="font-sans text-xs text-slate-500">{product.note}</p>
+            )}
+            {product.link && (
+              <a href={product.link} class="inline-block text-primary font-display font-semibold text-sm tracking-wide hover:underline">
+                詳しく見る →
+              </a>
+            )}
           </div>
         </div>
       </div>
